@@ -86,6 +86,18 @@ var FIGS = (function () {
     return F.svg(480, 296, s);
   }
 
+  /* 원인 → 불량 줄 그림 (2026-12-01 · 포토·조립 보전 포인트가 같이 씀) */
+  function causeRows(rows, h1, h2) {
+    var s = t(120, 20, h1, { a: 'm', b: 1, size: 14, c: C.sub }) + t(360, 20, h2, { a: 'm', b: 1, size: 14, c: C.red });
+    rows.forEach(function (r, i) {
+      var y = 34 + i * 44;
+      s += box(16, y, 208, 34, { fill: C.grayL, c: C.line, label: r[0], size: 14 });
+      s += arrow(226, y + 17, 254, y + 17, { w: 1.6, head: 8 });
+      s += box(256, y, 208, 34, { fill: C.redL, c: C.red, label: r[1], size: 14, lc: C.red });
+    });
+    return F.svg(480, 44 + rows.length * 44, s);
+  }
+
   return {
 
   /* ═══════════ 1단원 · 반도체와 팹 ═══════════ */
@@ -1528,6 +1540,113 @@ var FIGS = (function () {
       s += box(12, 206, 220, 34, { fill: C.orangeL, c: C.orange, label: '인터록 시험 · 로봇 티칭', size: 13 }).replace(/<rect/, '<rect');
       s += box(248, 206, 220, 34, { fill: C.redL, c: C.red, label: '안전 기준 SEMI S2', size: 14, lc: C.red });
       return F.svg(480, 254, s.replace('<rect x="12" y="206"', '<rect x="12" y="206"'));
+    } },
+
+  /* ═══════════ 2026-12-01 · 그림 없던 7쪽 ═══════════ */
+  intro3: { cards: ['먼저, 겁먹지 말고 한 문단으로'],
+    cap: '설비보전 기술자의 일 — 멈추기 전에 손보고, 멈추면 빨리 살린다. 시험은 이 세 덩어리를 묻는다',
+    draw: function () {
+      var s = '';
+      s += box(70, 16, 340, 70, { fill: C.blueL, c: C.blue });
+      s += t(240, 38, '설비보전 기술자', { a: 'm', b: 1, size: 17, c: C.blue, halo: false });
+      s += t(240, 66, '멈추기 전에 손보고 · 멈추면 빨리 살린다', { a: 'm', size: 13, halo: false });
+      var B = [['공정', '반도체 8대 공정', C.purple, C.purpleL], ['요소기술', '진공 · 가스 · 공유압\n전기 · PLC', C.orange, C.orangeL], ['보전 · 안전', 'PM/BM/CM · TPM\n안전관리', C.green, C.greenL]];
+      B.forEach(function (b, i) {
+        var x = 16 + i * 152;
+        s += arrow(240, 86, x + 68, 122, { c: C.line, w: 1.4, head: 8 });
+        s += box(x, 124, 136, 96, { fill: b[3], c: b[2] });
+        s += F.num(x + 16, 124, i + 1, { c: b[2], r: 11, size: 13 });
+        s += t(x + 68, 150, b[0], { a: 'm', b: 1, size: 16, c: b[2], halo: false });
+        s += t(x + 68, 190, b[1], { a: 'm', size: 13, halo: false });
+      });
+      return F.svg(480, 236, s);
+    } },
+
+  photoPM: { cards: ['포토 장비의 보전 포인트'],
+    cap: '무엇이 틀어지면 어떤 불량이 나나 — 포토 장비 보전 포인트 5가지',
+    draw: function () { return causeRows([
+      ['진동 · 온습도', '오버레이 불량'], ['광원 출력(노광량)', '선폭(CD) 변화'], ['PR 배관 · 펌프 기포', '도포 얼룩'],
+      ['핫플레이트 온도', '선폭(CD) 차이'], ['척(Chuck) 이물', '초점(focus) 불량']], '원인', '나타나는 불량'); } },
+
+  depoClean: { cards: ['증착 장비의 보전 포인트'],
+    cap: '막은 챔버 벽에도 쌓인다 — 클리닝으로 걷어 내고, 시즈닝으로 길들인 뒤 다시 생산한다',
+    draw: function () {
+      var s = '', W = 196, H = 62;
+      s += step(20, 20, W, H, 1, '증착 — 벽에도 쌓임', { fill: C.blueL, c: C.blue, size: 14 });
+      s += step(264, 20, W, H, 2, '벽의 막이 떨어짐', { fill: C.redL, c: C.red, size: 14 });
+      s += step(264, 128, W, H, 3, '챔버 클리닝', { fill: C.orangeL, c: C.orange, size: 14 });
+      s += step(20, 128, W, H, 4, '시즈닝', { fill: C.greenL, c: C.green, size: 14 });
+      s += arrow(218, 51, 262, 51, { w: 1.8 }) + arrow(362, 84, 362, 126, { w: 1.8 }) + arrow(262, 159, 218, 159, { w: 1.8 }) + arrow(118, 126, 118, 84, { w: 1.8 });
+      s += t(372, 105, '= 파티클', { size: 13, b: 1, c: C.red });
+      s += t(362, 206, 'NF₃ 플라즈마로 걷어 냄', { a: 'm', size: 13 });
+      s += t(118, 206, '더미 웨이퍼로 한 겹 입힘', { a: 'm', size: 13 });
+      s += box(20, 228, 440, 34, { fill: C.grayL, c: C.line, label: '소모품 키트 — 샤워헤드 · 라이너 · 실드 · 서셉터/척', size: 13, b: 0 });
+      return F.svg(480, 276, s);
+    } },
+
+  assyPM: { cards: ['조립 설비의 보전 포인트'],
+    cap: '조립 설비는 진공 챔버보다 기구 · 소모품 관리가 중심 — 닳거나 막히면 생기는 불량',
+    draw: function () { return causeRows([
+      ['다이싱 블레이드 마모', '처핑(가장자리 깨짐)'], ['본딩 캐필러리 막힘 · 마모', '비접합'], ['픽업 콜릿 진공 누설', '칩을 놓침'],
+      ['비전 조명 · 카메라 초점', '위치 불량'], ['몰딩 금형에 수지', '플래시 · 미충전']], '소모품 · 기구', '나타나는 불량'); } },
+
+  tpm: { cards: ['TPM — 전원이 참여하는 보전'],
+    cap: 'TPM — 운전자도 자기 설비를 돌본다(자주보전). 기본 3원칙은 청소 · 급유 · 조임, 바탕은 5S',
+    draw: function () {
+      var s = '';
+      s += box(90, 14, 300, 38, { fill: C.blueL, c: C.blue, label: '목표: 무재해 · 무불량 · 무고장', size: 15, lc: C.blue });
+      s += t(240, 76, '자주보전 기본 3원칙 (운전자가 직접)', { a: 'm', b: 1, size: 14, c: C.sub });
+      ['청소', '급유', '조임'].forEach(function (w, i) {
+        var cx = 110 + i * 130;
+        s += F.circle(cx, 124, 34, { fill: C.greenL, c: C.green, w: 2 }) + t(cx, 124, w, { a: 'm', b: 1, size: 17, c: C.green, halo: false });
+      });
+      s += t(240, 180, '청소는 곧 점검 — 닦다 보면 누유 · 균열 · 풀림이 보인다', { a: 'm', size: 13 });
+      ['정리', '정돈', '청소', '청결', '습관화'].forEach(function (w, i) {
+        s += box(20 + i * 90, 204, 80, 36, { fill: C.grayL, c: C.line, label: w, size: 14 });
+      });
+      s += t(240, 256, '5S', { a: 'm', b: 1, size: 14, c: C.sub });
+      return F.svg(480, 270, s);
+    } },
+
+  safetyEtc: { cards: ['그 밖에 꼭 나오는 것들'],
+    cap: '화재 등급별 소화기와 밀폐공간 들어가기 전 확인 — 전기설비 화재에는 물을 쓰지 않는다',
+    draw: function () {
+      var s = '', R = [['A급', '일반 화재'], ['B급', '유류 화재'], ['C급', '전기 화재'], ['D급', '금속 화재']];
+      s += t(124, 22, '화재 등급', { a: 'm', b: 1, size: 15 });
+      R.forEach(function (r, i) {
+        var y = 38 + i * 46, hot = i === 2;
+        s += box(16, y, 64, 38, { fill: hot ? C.redL : C.grayL, c: hot ? C.red : C.line, label: r[0], size: 15, lc: hot ? C.red : C.ink });
+        s += box(84, y, 148, 38, { fill: '#fff', c: hot ? C.red : C.line, label: r[1], size: 14, b: hot });
+      });
+      s += t(124, 238, 'C급 → 물 금지, CO₂ · 분말', { a: 'm', b: 1, size: 13, c: C.red });
+      s += box(256, 38, 208, 176, { fill: C.orangeL, c: C.orange });
+      s += t(360, 22, '밀폐공간 (챔버 내부 · 피트)', { a: 'm', b: 1, size: 14 });
+      s += F.num(278, 70, 1, { c: C.orange, r: 11, size: 13 }) + t(296, 70, '산소농도 18% 이상', { size: 14, b: 1, halo: false });
+      s += F.num(278, 120, 2, { c: C.orange, r: 11, size: 13 }) + t(296, 120, '감시인 배치', { size: 14, b: 1, halo: false });
+      s += F.num(278, 170, 3, { c: C.orange, r: 11, size: 13 }) + t(296, 170, '환기', { size: 14, b: 1, halo: false });
+      s += t(360, 238, '들어가기 전에 확인', { a: 'm', size: 13, c: C.sub });
+      return F.svg(480, 256, s);
+    } },
+
+  opsSpare: { cards: ['장비 운영과 예비품'],
+    cap: '장비를 매일 돌아가게 만드는 관리 — 점검 주기, 예비품(없으면 MTTR이 며칠로), 기록의 흐름',
+    draw: function () {
+      var s = '';
+      s += t(16, 20, 'PM 체크시트 — 점검 주기', { b: 1, size: 14 });
+      ['일상(일간)', '주간', '월간', '연간'].forEach(function (w, i) {
+        s += box(16 + i * 116, 34, 100, 34, { fill: C.blueL, c: C.blue, label: w, size: 14 });
+        if (i < 3) s += arrow(116 + i * 116, 51, 132 + i * 116, 51, { w: 1.4, head: 7 });
+      });
+      s += t(16, 96, '고장 → 수리 끝까지 (MTTR)', { b: 1, size: 14 });
+      s += t(16, 124, '예비품 있음', { size: 13 }) + rect(110, 114, 70, 20, C.green, { r: 4 }) + t(188, 124, '바로 교체', { size: 13, c: C.green, b: 1 });
+      s += t(16, 154, '예비품 없음', { size: 13 }) + rect(110, 144, 300, 20, C.red, { r: 4 }) + t(418, 154, '며칠', { size: 13, c: C.red, b: 1 });
+      s += t(260, 154, '부품 리드타임을 기다림', { a: 'm', size: 13, c: '#fff', halo: false });
+      ['장비', 'SECS/GEM', '호스트 · MES', '알람 · 로그\n분석'].forEach(function (w, i) {
+        s += box(16 + i * 116, 186, 100, 46, { fill: i === 3 ? C.orangeL : C.grayL, c: i === 3 ? C.orange : C.line, label: w, size: 13 });
+        if (i < 3) s += arrow(116 + i * 116, 209, 132 + i * 116, 209, { w: 1.4, head: 7 });
+      });
+      s += t(240, 248, '이력이 자동으로 쌓여 고장분석의 1차 자료가 된다', { a: 'm', size: 13, c: C.sub });
+      return F.svg(480, 262, s);
     } }
 
   };
