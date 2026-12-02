@@ -139,6 +139,13 @@ em.hi2{color:var(--gold);font-style:normal;font-weight:700}
 .opt.ok{background:rgba(58,217,149,.14);border-color:var(--good)}
 .opt.no{background:rgba(255,95,109,.14);border-color:var(--bad)}
 .opt.dim{opacity:.45}
+.examgrp{margin:14px 2px 8px;font-size:13.5px;font-weight:800;color:var(--ink)}
+.examgrp:first-child{margin-top:2px}
+.examgrp span{font-size:11.5px;font-weight:600;color:var(--dim);margin-left:4px}
+/* 〈보기〉 상자 — 예상문제의 「가. … 나. …」 목록·설명 상자 (q 안에 <div class="bogi">) */
+.bogi{margin:10px 0 2px;padding:10px 13px;background:#0e1723;border:1px solid var(--line);
+  border-radius:10px;font-size:14px;font-weight:500;line-height:1.75;color:#dbe7f7}
+#bp .bogi{font-size:.82em;font-weight:600;line-height:1.55;padding:.5em .8em}   /* 전자칠판(board-pro) 문제 화면: 글자 크기를 문제 따라 키움 */
 /* ── 수식 표기 ── */
 .eq{display:inline-flex;align-items:center;gap:.28em;font-family:"Cambria Math","Times New Roman",Georgia,serif;
   font-size:1.06em;line-height:1.35;white-space:nowrap}
@@ -318,7 +325,7 @@ img.encfail{border-color:var(--bad,#e66)}
     <div class="bd">큰 화면 전용. 화면 위에 <b>바로 판서</b>(펜·형광펜·지우개)하고, 슬라이드·문제를 큰 글씨로 띄웁니다.
     타이머 · 번호 뽑기 · 가리개 포함. 교재 도해를 요점 → <b>발문</b> → 즉석 퀴즈로 진행합니다.</div></button>
 
-  <div class="sect">📜 4단계 · 기출문제 풀어보기</div>
+  <div class="sect">📜 4단계 · 기출·예상문제 풀어보기</div>
   <label class="note" style="display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12.5px;color:var(--dim)">
     <input type="checkbox" id="examMix" checked> 문제·보기 순서 섞기</label>
   <div class="note" id="examMixNote" style="margin:-4px 0 12px;font-size:11.5px;color:var(--dim2);line-height:1.6"></div>
@@ -328,8 +335,9 @@ img.encfail{border-color:var(--bad,#e66)}
     ※ 단원 구성은 이 종목 표준 문제집의 10개 Part(반도체 입문 / 사진 / 식각 / 확산 / CVD·PVD·ALD /
     세정과 CMP / 조립 / 자동화 / 공유압 / 안전관리)와 공개 직무모형에 맞췄습니다.
     <b>「빠른 점검·실전 모의고사」에 나오는 문항은 개념을 바탕으로 직접 만든 것</b>이고,
-    <b>「기출문제 풀어보기」의 170문항(2014·2015 각 60 + 실전 모의 50)과 교재 문제은행 608문항은
-    실제 출제·교재 문항</b>입니다.
+    <b>「기출·예상문제 풀어보기」의 기출 170문항(2014·2015 각 60 + 실전 모의 50)과 교재 문제은행 608문항은
+    실제 출제·교재 문항</b>입니다. 예상문제 1~9회 540문항은 에듀채널 예상문제집(현행 출제기준 2024~2028)을 옮긴 것으로,
+    실제 출제 문항은 아닙니다.
   </p>
 </section>
 
@@ -390,6 +398,9 @@ function bumpTry(mode){
 }
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+/* 문제 HTML(예상문제의 <div class="bogi">가. …<br>나. …</div> 등)을 오답노트용 한 줄 글로 */
+const qPlain=s=>String(s||'').replace(/<div class="bogi">/g,' 〈').replace(/<\/div>/g,'〉')
+  .replace(/<br\s*\/?>/g,' / ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 
 /* ─────────────────────────────────────────
    [추가지점 1] 배우기 단원 — 수요일 자료 오면 여기에 cards 추가
@@ -1798,7 +1809,7 @@ function renderHome(){
   if(el&&window.EXAMS&&!window.EXAMS.length){
     /* 아직 안 열렸다 — 빈 칸만 두면 고장난 줄 안다. 왜 비었는지 적어 준다. */
     el.innerHTML='<div class="bd" style="padding:10px 2px;color:var(--dim)">'
-      + '🔒 기출 회차는 <b>암호를 넣어야</b> 열립니다. 아래 잠금 칸에 '
+      + '🔒 기출·예상문제 회차는 <b>암호를 넣어야</b> 열립니다. 아래 잠금 칸에 '
       + '이번 주 학생 코드나 교사용 암호를 넣으세요.</div>';
   }
   if(el&&window.EXAMS&&window.EXAMS.length){
@@ -1810,13 +1821,24 @@ function renderHome(){
         ? '🎓 <b>수업용 링크</b>로 들어왔습니다. 꺼 두면 교재 번호 그대로라 «12번 보세요» 가 그대로 통합니다. 켜더라도 오늘 이 링크로 들어온 학생은 모두 같은 순서를 받습니다.'
         : '회차에 든 문제는 그대로이고 나오는 <b>차례</b>와 <b>보기 차례</b>만 바뀝니다. 같은 회차를 다시 풀어도 «정답은 3번» 을 외우게 되지 않습니다.';
     }
-    EXAMS.forEach(ex=>{
-      const b=document.createElement('button');b.className='big';
-      const bk=best['ex_'+ex.id];
-      b.innerHTML=`<div class="bt">📜 ${ex.title} ${bk!=null?`<span class="pill" style="color:var(--gold);border-color:var(--gold)">최고 ${bk}점</span>`:''}</div>
-        <div class="bd">${ex.sub} · 실제 출제된 문항 그대로. 나오는 차례는 위 스위치로 정합니다.</div>`;
-      b.onclick=()=>startExam(ex.id);
-      el.appendChild(b);
+    /* 두 묶음 — 📜 기출(실제 출제·교재 모의) / 📝 예상문제(kind:'pred', 에듀채널 예상문제집) */
+    const GROUPS=[
+      {pred:false,head:'📜 기출문제',note:'실제 출제된 문항 그대로.'},
+      {pred:true, head:'📝 예상문제 1~9회',note:'현행 출제기준에 맞춘 예상문제(실제 출제 문항 아님).'}];
+    GROUPS.forEach(G=>{
+      const list=EXAMS.filter(ex=>(ex.kind==='pred')===G.pred);
+      if(!list.length)return;
+      const h=document.createElement('div');h.className='examgrp';
+      h.innerHTML=`${G.head} <span>${list.length}회차 · ${list.reduce((s,ex)=>s+ex.q.length,0)}문항</span>`;
+      el.appendChild(h);
+      list.forEach(ex=>{
+        const b=document.createElement('button');b.className='big';
+        const bk=best['ex_'+ex.id];
+        b.innerHTML=`<div class="bt">${G.pred?'📝':'📜'} ${ex.title} ${bk!=null?`<span class="pill" style="color:var(--gold);border-color:var(--gold)">최고 ${bk}점</span>`:''}</div>
+          <div class="bd">${ex.sub} · ${G.note} 나오는 차례는 위 스위치로 정합니다.</div>`;
+        b.onclick=()=>startExam(ex.id);
+        el.appendChild(b);
+      });
     });
   }
   ['g1','g2','g3','test','mock'].forEach(k=>{
@@ -1916,7 +1938,7 @@ function nextQ(){
 function renderMCQ(){
   const it=g.items[g.i];
   $('qcard').innerHTML=`
-    <div class="qhead"><span>${({test:'🎯 빠른 점검',mock:'🏁 실전 모의고사',exam:'📜 기출문제',diag:'🚨 이상 진단'})[g.mode]||''} ${g.i+1} / ${g.items.length}</span>
+    <div class="qhead"><span>${({test:'🎯 빠른 점검',mock:'🏁 실전 모의고사',exam:examIsPred()?'📝 예상문제':'📜 기출문제',diag:'🚨 이상 진단'})[g.mode]||''} ${g.i+1} / ${g.items.length}</span>
       <span>맞은 개수 ${g.correct}</span></div>
     <div class="qtext">${it.q||it.s}</div>
     ${it.img?`<div class="qfig"><img data-enc="${it.img}" alt="문제 그림" loading="lazy"></div>`:''}
@@ -2107,10 +2129,19 @@ function mixOpts(x,rnd){
   return Object.assign({},x,{
     o:ord.map(i=>x.o[i]), a:to[x.a],
     /* 해설이 «원문 기준 ④가 틀림» 처럼 번호를 짚는 곳이 있어 함께 옮긴다 */
-    e:String(x.e||'').replace(/[①②③④]/g,ch=>CNUM[to[CNUM.indexOf(ch)-1]+1])
+    e:fixCircPart(String(x.e||'').replace(/[①②③④]/g,ch=>CNUM[to[CNUM.indexOf(ch)-1]+1]))
+  });
+}
+/* 번호가 바뀌면 조사도 맞춘다 — ①(일)·③(삼)은 받침 있음: 은·이·을·과 / ②(이)·④(사)는 받침 없음: 는·가·를·와 */
+const PART_PAIR={'은':'는','는':'은','이':'가','가':'이','을':'를','를':'을','과':'와','와':'과'};
+function fixCircPart(s){
+  return s.replace(/([①②③④])(\s?)(은|는|이|가|을|를|과|와)(?=[\s,.)]|$)/g,(m,c,sp,p)=>{
+    const batchim=(c==='①'||c==='③'), wantBat='은이을과'.includes(p);
+    return c+sp+(batchim===wantBat?p:PART_PAIR[p]);
   });
 }
 let examId=null,examMixOn=false;
+function examIsPred(){const ex=(window.EXAMS||[]).find(x=>x.id===examId);return !!(ex&&ex.kind==='pred');}
 function startExam(id,mix){
   const ex=EXAMS.find(x=>x.id===id);if(!ex)return;
   examId=id;
@@ -2176,7 +2207,7 @@ function finish(){
   // 계급(RP) 정산 — 모든 게임·테스트 공통. 백분율로 환산해서 넘긴다
   let rk=null;
   if(window.Rank){
-    const MODE={test:'빠른 점검',mock:'실전 모의고사',exam:'기출문제',order:'8대 공정 라인',diag:'설비 이상 진단',calc:'설비 계산소'};
+    const MODE={test:'빠른 점검',mock:'실전 모의고사',exam:examIsPred()?'예상문제':'기출문제',order:'8대 공정 라인',diag:'설비 이상 진단',calc:'설비 계산소'};
     try{ rk=Rank.award(pct,{mode:MODE[g.mode]||g.mode}); }catch(e){}
   }
   const rb=$('resRank');
@@ -2193,7 +2224,7 @@ function finish(){
   const w=$('resWrong');
   if(g.wrong.length){
     w.innerHTML='<div class="wrongbox"><h4>📝 오답노트</h4>'+
-      g.wrong.map(x=>`<div class="witem"><b>${x.n}. ${esc(x.q)}</b><br>정답: ${x.a}<br><span style="color:var(--dim)">${x.e}</span></div>`).join('')+
+      g.wrong.map(x=>`<div class="witem"><b>${x.n}. ${esc(qPlain(x.q))}</b><br>정답: ${x.a}<br><span style="color:var(--dim)">${x.e}</span></div>`).join('')+
       '</div>';
   }else{
     w.innerHTML='<div class="exp" style="margin-top:14px"><b>오답 없음</b> · 틀린 문제가 하나도 없습니다.</div>';
@@ -2261,7 +2292,7 @@ async function openBoard(){
       desc:'교재 도해 ' + L.length + '장. 요점 → 발문 → 퀴즈 → 정답을 하나씩 열며 진행합니다.',
       run:{ kind:'lesson', deck:L } },
     { icon:'📜', title:'문제 풀이',
-      desc:'기출·모의 ' + quiz.length + '문항을 한 문제씩 크게. 손 들어 풀고 정답을 공개합니다.',
+      desc:'기출·모의·예상문제 ' + quiz.length + '문항을 한 문제씩 크게. 손 들어 풀고 정답을 공개합니다.',
       run:{ kind:'quiz', deck:quiz } },
     { icon:'⬜', title:'빈 칠판',
       desc:'그냥 판서용. 슬라이드 없이 화면 전체에 씁니다.',

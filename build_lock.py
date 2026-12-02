@@ -146,9 +146,12 @@ def main():
     used |= set(re.findall(r"\['([A-Za-z0-9._-]+\.jpg)'",
                           io.open(os.path.join(HERE, "index.html"), encoding="utf-8").read()))
 
-    if os.path.isdir(ENCDIR):
-        shutil.rmtree(ENCDIR)
-    os.makedirs(ENCDIR)
+    # 폴더째 지우면(rmtree) 미리보기 서버 등이 폴더를 잡고 있을 때 PermissionError 로 멈추고
+    # 그림 암호본만 사라진 채 남는다(2026-12-02 실제로 겪음). 폴더는 두고 안의 .enc 만 비운다.
+    os.makedirs(ENCDIR, exist_ok=True)
+    for old in os.listdir(ENCDIR):
+        if old.endswith(".enc"):
+            os.remove(os.path.join(ENCDIR, old))
     tin = tout = 0
     missing = []
     for nm in sorted(used):
