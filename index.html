@@ -2141,6 +2141,10 @@ function fixCircPart(s){
   });
 }
 let examId=null,examMixOn=false;
+/* 활동 이름 — 계급(RP)과 결과 제출이 함께 쓴다. 예전엔 finish() 안 if 블록의 const 라
+   제출 단추에서 «MODE is not defined» 로 멈췄다(기출·예상문제 제출 불가, 2026-12-02 고침) */
+function modeLabel(m){return ({test:'빠른 점검',mock:'실전 모의고사',exam:examIsPred()?'예상문제':'기출문제',
+  order:'8대 공정 라인',diag:'설비 이상 진단',calc:'설비 계산소'})[m]||m;}
 function examIsPred(){const ex=(window.EXAMS||[]).find(x=>x.id===examId);return !!(ex&&ex.kind==='pred');}
 function startExam(id,mix){
   const ex=EXAMS.find(x=>x.id===id);if(!ex)return;
@@ -2207,8 +2211,7 @@ function finish(){
   // 계급(RP) 정산 — 모든 게임·테스트 공통. 백분율로 환산해서 넘긴다
   let rk=null;
   if(window.Rank){
-    const MODE={test:'빠른 점검',mock:'실전 모의고사',exam:examIsPred()?'예상문제':'기출문제',order:'8대 공정 라인',diag:'설비 이상 진단',calc:'설비 계산소'};
-    try{ rk=Rank.award(pct,{mode:MODE[g.mode]||g.mode}); }catch(e){}
+    try{ rk=Rank.award(pct,{mode:modeLabel(g.mode)}); }catch(e){}
   }
   const rb=$('resRank');
   if(rb){
@@ -2251,7 +2254,7 @@ function finish(){
     if(window.ResultCollector){
       /* 생기부 키워드용: 활동명(mode)·도전 횟수(retry)·계급(tier) 을 함께 보냄 */
       const MODE_NM={test:'단원 점검',mock:'모의고사',order:'순서 맞추기',diag:'고장 진단',calc:'계산 문제'};
-      const modeName = '반도체설비보전 — ' + (MODE_NM[g.mode] || MODE[g.mode] || g.mode || '학습');
+      const modeName = '반도체설비보전 — ' + (MODE_NM[g.mode] || modeLabel(g.mode) || '학습');
       /* 오답은 번호가 아니라 무엇을 틀렸는지 (규약 §1 ②) */
       const shorten=(t,len)=>{t=String(t==null?'':t).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
         return t.length>len?t.slice(0,len-1)+'\u2026':t;};
