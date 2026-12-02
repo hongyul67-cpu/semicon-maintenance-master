@@ -26,6 +26,8 @@
      원고(lesson.js)는 이 저장소 것이고, 화면은 links 의 공용 board-pro.js 입니다.
      저장소마다 사본을 두지 않습니다 — 고칠 일이 있으면 links 저장소에서 고칩니다. -->
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
+<!-- 교사용 시험지 PDF(문제지·정답표·정답·해설지) — 교사 암호로 열었을 때만 단추가 보입니다 -->
+<script src="https://hongyul67-cpu.github.io/links/print-exam.js"></script>
 <style>
 :root{
   --bg:#0c1017; --panel:#161c27; --panel2:#1e2634; --line:#2c3648;
@@ -330,6 +332,7 @@ img.encfail{border-color:var(--bad,#e66)}
     <input type="checkbox" id="examMix" checked> 문제·보기 순서 섞기</label>
   <div class="note" id="examMixNote" style="margin:-4px 0 12px;font-size:11.5px;color:var(--dim2);line-height:1.6"></div>
   <div id="examList"></div>
+  <div id="examPrint"></div>
 
   <p class="note" style="margin-top:18px;color:var(--dim2);font-size:11.5px">
     ※ 단원 구성은 이 종목 표준 문제집의 10개 Part(반도체 입문 / 사진 / 식각 / 확산 / CVD·PVD·ALD /
@@ -1841,6 +1844,7 @@ function renderHome(){
       });
     });
   }
+  if(window.PrintExam)PrintExam.refresh();   // 교사로 열렸으면 「시험지 PDF」 단추
   ['g1','g2','g3','test','mock'].forEach(k=>{
     const p=$('p_'+k);if(!p)return;
     p.textContent = best[k]!=null ? `최고 ${best[k]}${(k==='test'||k==='mock')?'점':''}` : '–';
@@ -2145,6 +2149,15 @@ let examId=null,examMixOn=false;
    제출 단추에서 «MODE is not defined» 로 멈췄다(기출·예상문제 제출 불가, 2026-12-02 고침) */
 function modeLabel(m){return ({test:'빠른 점검',mock:'실전 모의고사',exam:examIsPred()?'예상문제':'기출문제',
   order:'8대 공정 라인',diag:'설비 이상 진단',calc:'설비 계산소'})[m]||m;}
+/* 교사용 시험지 PDF — 회차는 원본 순서 그대로(섞지 않음), 잠긴 그림은 encUrl 로 풀어서 넘긴다 */
+if(window.PrintExam)PrintExam.attach({
+  tool:'반도체설비보전기능사 필기', mount:'#examPrint',
+  isTeacher:()=>!!(typeof LOCK_INFO!=='undefined'&&LOCK_INFO&&LOCK_INFO.role==='teacher'),
+  sets:()=>(window.EXAMS||[]).map(ex=>({id:ex.id,title:ex.title,sub:ex.sub,
+    group:ex.kind==='pred'?'📝 예상문제 1~9회':'📜 기출문제',
+    items:ex.q.map(x=>({q:x.q,o:x.o,a:x.a,e:x.e,img:x.img}))})),
+  img:it=>encUrl(it.img)
+});
 function examIsPred(){const ex=(window.EXAMS||[]).find(x=>x.id===examId);return !!(ex&&ex.kind==='pred');}
 function startExam(id,mix){
   const ex=EXAMS.find(x=>x.id===id);if(!ex)return;
