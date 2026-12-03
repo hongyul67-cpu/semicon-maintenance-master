@@ -1928,10 +1928,13 @@ function homeNew(){
      {pred:true, g:'📝 예상문제 1~9회',note:'예상문제(실제 출제 아님)'}].forEach(G=>{
       const l=exN(G.pred); if(!l.length)return;
       const grp=`${G.g} — ${l.length}회차 · ${qN(l)}문항`;
-      l.forEach(e=>items.push({id:'round:'+e.id,group:grp,kind:'exam',title:(G.pred?'📝 ':'📜 ')+e.title,
-        meta:`${e.sub} · ${G.note}`,badge:best['ex_'+e.id]!=null?`최고 ${best['ex_'+e.id]}점`:'',onClick:()=>startExam(e.id)}));
+      /* 회차마다 연습(고르면 바로 정답·해설) · 실전 60분 — 전기기능사 회차 목록과 같은 꼴 */
+      l.forEach(e=>items.push({id:'row:'+e.id,group:grp,kind:'exam',title:(G.pred?'📝 ':'📜 ')+e.title,
+        meta:`${e.sub} · ${G.note}`,badge:best['ex_'+e.id]!=null?`최고 ${best['ex_'+e.id]}점`:'',
+        actions:[{id:'prac:'+e.id,text:'✏️ 연습',onClick:()=>startExam(e.id,null,true)},
+                 {id:'round:'+e.id,text:'실전 60분 ▶',primary:true,onClick:()=>startExam(e.id)}]}));
     });
-    secs.push({id:'rounds',type:'list',title:'📜 기출 · 예상문제 풀어보기',desc:'실제 시험 화면 · 60분 · 다 풀고 제출하면 채점',items,
+    secs.push({id:'rounds',type:'list',title:'📜 기출 · 예상문제 풀어보기',desc:'✏️ 연습 — 고르면 바로 정답·해설(시간 제한 없음) · 실전 — 60분, 다 풀고 제출하면 채점',items,
       after(body){
         const box=document.createElement('div');box.className='ch-opt';
         box.innerHTML=`<label class="ch-check"><input type="checkbox" data-ch="mix"${$('examMix').checked?' checked':''}><span>문제·보기 순서 섞기</span></label>`+
@@ -2078,9 +2081,9 @@ function cbtStart(mode,items){
   stopTimer();
   g={mode,items,i:0,correct:0,wrong:[],t0:Date.now(),answered:false};
   const ex=mode==='exam'?(window.EXAMS||[]).find(x=>x.id===examId):null;
-  const mix=examMixOn, prac=mode==='test';
+  const mix=examMixOn, prac=mode==='test'||(mode==='exam'&&examPrac);
   CBTExam.start({tool:'반도체설비보전기능사 필기',
-    title:prac?'빠른 점검 (20문항)':mode==='mock'?'실전 모의고사 (문제은행 '+items.length+'문항)':((ex?ex.title:modeLabel('exam'))+(mix?' · 섞어서':'')),
+    title:mode==='test'?'빠른 점검 (20문항)':mode==='mock'?'실전 모의고사 (문제은행 '+items.length+'문항)':((examPrac?'✏️ 연습 · ':'')+(ex?ex.title:modeLabel('exam'))+(mix?' · 섞어서':'')),
     items:items.map((x,i)=>({q:x.q||x.s,o:x.o,a:x.a,e:x.e,img:x.img,no:i+1})),
     practice:prac, minutes:prac?undefined:MOCK_MIN, pass:prac?false:{score:60}, calc:true,
     img:it=>encUrl(it.img),
@@ -2088,14 +2091,15 @@ function cbtStart(mode,items){
     css:'.cx-root .bogi{margin:10px 0 2px;padding:10px 13px;background:#f6f8fb;border:1px solid #d9dee6;border-radius:8px;font-weight:500;line-height:1.75;color:#1b2430}'+
         '.cx-root .eqb{background:#f6f8fb;border:1px solid #d9dee6;border-left:3px solid #1f6feb;color:#1b2430}',
     retryText:mode==='exam'?'같은 회차 다시':'새 문제로 다시',
-    onRetry:()=>{ if(mode==='exam')startExam(examId,mix); else if(prac)startTest(); else startMock(); },
+    onRetry:()=>{ if(mode==='exam')startExam(examId,mix,examPrac); else if(prac)startTest(); else startMock(); },
     onExit:goHome,
     onFinish:res=>{
       g.correct=res.correct; g.wrong=[]; g.t0=Date.now()-res.sec*1000;
       items.forEach((it,i)=>{const a=res.answers[i];
         if(a==null||[].concat(it.a).indexOf(a)<0)g.wrong.push({n:i+1,q:it.q||it.s,a:it.o[[].concat(it.a)[0]],e:it.e});});
       const key=mode==='exam'?'ex_'+examId:mode;   // test·mock
-      if(best[key]==null||res.score>best[key]){best[key]=res.score;store.set('best',best);}
+      /* 회차 최고 점수는 실전으로만 — 연습은 정답을 보며 풀어서 목록의 「최고 ○점」에 넣지 않는다 */
+      if(!(mode==='exam'&&examPrac)&&(best[key]==null||res.score>best[key])){best[key]=res.score;store.set('best',best);}
       let rk=null;
       if(window.Rank){ try{ rk=Rank.award(res.score,{mode:modeLabel(mode)}); }catch(e){} }
       return {html:(rk?Rank.resultBox(rk):'')+
@@ -2315,10 +2319,10 @@ function fixCircPart(s){
     return c+sp+(batchim===wantBat?p:PART_PAIR[p]);
   });
 }
-let examId=null,examMixOn=false;
+let examId=null,examMixOn=false,examPrac=false;   // examPrac: 회차 연습(바로 채점)
 /* 활동 이름 — 계급(RP)과 결과 제출이 함께 쓴다. 예전엔 finish() 안 if 블록의 const 라
    제출 단추에서 «MODE is not defined» 로 멈췄다(기출·예상문제 제출 불가, 2026-12-02 고침) */
-function modeLabel(m){return ({test:'빠른 점검',mock:'실전 모의고사',exam:examIsPred()?'예상문제':'기출문제',
+function modeLabel(m){return ({test:'빠른 점검',mock:'실전 모의고사',exam:(examIsPred()?'예상문제':'기출문제')+(examPrac?' 연습':''),
   order:'8대 공정 라인',diag:'설비 이상 진단',calc:'설비 계산소'})[m]||m;}
 /* 교사용 시험지 PDF — 회차는 원본 순서 그대로(섞지 않음), 잠긴 그림은 encUrl 로 풀어서 넘긴다 */
 if(window.PrintExam)PrintExam.attach({
@@ -2330,9 +2334,9 @@ if(window.PrintExam)PrintExam.attach({
   img:it=>encUrl(it.img)
 });
 function examIsPred(){const ex=(window.EXAMS||[]).find(x=>x.id===examId);return !!(ex&&ex.kind==='pred');}
-function startExam(id,mix){
+function startExam(id,mix,prac){
   const ex=EXAMS.find(x=>x.id===id);if(!ex)return;
-  examId=id;
+  examId=id; examPrac=!!prac;
   const box=$('examMix');
   examMixOn = (mix==null) ? !!(box&&box.checked) : !!mix;
   let list=ex.q.map(x=>({q:x.q,o:x.o.slice(),a:x.a,e:x.e,img:x.img}));
@@ -2418,7 +2422,7 @@ function finish(){
   }
 
   $('resRetry').onclick=()=>{
-    if(g.mode==='exam')startExam(examId,examMixOn);
+    if(g.mode==='exam')startExam(examId,examMixOn,examPrac);
     else ({test:startTest,mock:startMock,order:startOrder,diag:startDiag,calc:startCalc})[g.mode]();
   };
   $('resHome').onclick=goHome;
