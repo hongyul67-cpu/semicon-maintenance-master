@@ -29,6 +29,7 @@
 <!-- 교사용 시험지 PDF(문제지·정답표·정답·해설지) — 교사 암호로 열었을 때만 단추가 보입니다 -->
 <script src="https://hongyul67-cpu.github.io/links/print-exam.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-home.js"></script>   <!-- 첫 화면 공용 틀 (cbt-exam.js 다음) -->
 <style>
 :root{
   --bg:#0c1017; --panel:#161c27; --panel2:#1e2634; --line:#2c3648;
@@ -109,6 +110,16 @@ em.hi2{color:var(--gold);font-style:normal;font-weight:700}
   transform:translateX(-50%)}
 .waf::after{content:"";position:absolute;inset:5px;border-radius:50%;
   border:1px solid rgba(70,90,120,.6)}
+
+/* 새 첫 화면(공용 틀 cbt-home.js, 밝은 바탕) 안에 옮겨 담은 FAB LINE — 밝은 색으로 */
+.ch-root .fabline{margin:2px 0 0}
+.ch-root .rail{background:#dfe5ee}
+.ch-root .railfill{box-shadow:none}
+.ch-root .stnbox{background:#fff;border-color:#cfd6e0}
+.ch-root .stn.on .stnbox{background:#dbeafe;border-color:#1f6feb;box-shadow:none}
+.ch-root .stn .sl{color:#8592a3}
+.ch-root .stn.on .sl{color:#1f6feb;font-weight:700}
+.ch-root .waf{box-shadow:0 1px 4px rgba(36,50,74,.35)}
 
 /* ── 진행 막대 ── */
 .mocktimer{display:inline-block;background:#0e1622;border:1px solid var(--line);border-radius:10px;
@@ -1697,7 +1708,11 @@ let best=store.get('best',{});
    화면 전환
    ========================================================= */
 const SCREENS=['scHome','scLearn','scQuiz','scResult','scRank'];
-function show(id){SCREENS.forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
+function show(id){SCREENS.forEach(s=>$(s).classList.toggle('hidden',s!==id));
+  /* 새 첫 화면(공용 틀)이 떠 있었으면 닫고, 숨겨 둔 예전 위 띠·본문을 다시 보인다 */
+  if(window.CBTHome&&id!=='scHome'){CBTHome.hide();oldChrome(true);}
+  window.scrollTo(0,0);}
+function oldChrome(on){document.querySelectorAll('.topbar,.wrap').forEach(e=>{e.style.display=on?'':'none';});}
 function foot(html){const f=$('footbar');if(!html){f.classList.add('hidden');$('footin').innerHTML='';liftFloats();return;}
   f.classList.remove('hidden');$('footin').innerHTML=html;liftFloats();}
 
@@ -1793,6 +1808,7 @@ function renderFab(){
   const rf=$('railfill');if(rf)rf.style.width=(96*done/n)+'%';
 }
 function renderHome(){
+  if(window.CBTHome) return homeNew();    // 공용 첫 화면 틀 — 못 불러오면 아래 예전 홈 그대로
   /* 수업 슬라이드 카드의 알약 — 원고 장수를 그대로 보여 준다 */
   { const n=(window.LESSON||[]).length; const el=$('p_lesson'); if(el) el.textContent = n ? (n+'장') : '–'; }
   const done=CHAPTERS.filter(c=>learned[c.id]).length;
@@ -1818,13 +1834,7 @@ function renderHome(){
   }
   if(el&&window.EXAMS&&window.EXAMS.length){
     el.innerHTML='';
-    const mixBox=$('examMix'),mixNote=$('examMixNote');
-    if(mixBox&&!mixBox.dataset.set){
-      mixBox.dataset.set='1';mixBox.checked=!fixMode();
-      if(mixNote)mixNote.innerHTML=fixMode()
-        ? '🎓 <b>수업용 링크</b>로 들어왔습니다. 꺼 두면 교재 번호 그대로라 «12번 보세요» 가 그대로 통합니다. 켜더라도 오늘 이 링크로 들어온 학생은 모두 같은 순서를 받습니다.'
-        : '회차에 든 문제는 그대로이고 나오는 <b>차례</b>와 <b>보기 차례</b>만 바뀝니다. 같은 회차를 다시 풀어도 «정답은 3번» 을 외우게 되지 않습니다.';
-    }
+    examMixInit();
     /* 두 묶음 — 📜 기출(실제 출제·교재 모의) / 📝 예상문제(kind:'pred', 에듀채널 예상문제집) */
     const GROUPS=[
       {pred:false,head:'📜 기출문제',note:'실제 출제된 문항 그대로.'},
@@ -1852,6 +1862,134 @@ function renderHome(){
     if(best[k]!=null){p.style.color='var(--gold)';p.style.borderColor='var(--gold)';}
   });
 }
+/* 「문제·보기 순서 섞기」 스위치 처음 값 — 수업용 링크(?fix=)면 끔. 예전 #examMix 가 늘 기준이고
+   새 첫 화면의 스위치는 이것을 따라 바꾼다 */
+function examMixInit(){
+  const mixBox=$('examMix'),mixNote=$('examMixNote');
+  if(mixBox&&!mixBox.dataset.set){
+    mixBox.dataset.set='1';mixBox.checked=!fixMode();
+    if(mixNote)mixNote.innerHTML=fixMode()
+      ? '🎓 <b>수업용 링크</b>로 들어왔습니다. 꺼 두면 교재 번호 그대로라 «12번 보세요» 가 그대로 통합니다. 켜더라도 오늘 이 링크로 들어온 학생은 모두 같은 순서를 받습니다.'
+      : '회차에 든 문제는 그대로이고 나오는 <b>차례</b>와 <b>보기 차례</b>만 바뀝니다. 같은 회차를 다시 풀어도 «정답은 3번» 을 외우게 되지 않습니다.';
+  }
+}
+
+/* =========================================================
+   새 첫 화면 — 공용 틀 links/cbt-home.js (CBT 도구 11곳이 같은 배치, 2026-12-03)
+   위 띠 → 숫자 타일 → 안내 → 잠금 → 큰 카드(배우기 → 게임 → 연습 → 실전 → 기출)
+   → FAB LINE → 배우기 단원 → 기출·예상 회차 → 함께 쓰는 도구 → 선생님용(수업 슬라이드·시험지 PDF·학생 코드).
+   틀이 떠 있는 동안 예전 위 띠·.wrap 은 숨기고, 다른 화면으로 가면(show) 다시 보인다.
+   ========================================================= */
+let BOOK_N=null;            // bank.enc 의 교재 문항 수 — 잠겨 있어도 보여 준다
+/* id 겹침 함정 — 새 잠금 칸도 lockPw·lockGo·lockMsg·lockN 을 쓴다(시험 스크립트·unlockBank 가 이 id 로 찾음).
+   예전(숨은) 칸의 id 는 처음 한 번 -old 로 바꿔 둔다. 예전 칸의 이벤트는 이미 걸려 있어 그대로 */
+let homeOnceDone=false;
+function homeOnce(){
+  if(homeOnceDone)return; homeOnceDone=true;
+  ['lockPw','lockGo','lockMsg','lockN'].forEach(id=>{const e=$(id); if(e)e.id=id+'-old';});
+}
+function homeNew(){
+  homeOnce(); oldChrome(false); foot('');
+  const nCh=CHAPTERS.length, done=CHAPTERS.filter(c=>learned[c.id]).length;
+  const next=CHAPTERS.findIndex(c=>!learned[c.id]);
+  let rk=null; try{ if(window.Rank) rk=Rank.get(); }catch(e){}
+  const bk=k=>best[k]!=null?('최고 '+best[k]+((k==='test'||k==='mock')?'점':'')):'';
+  const ex=window.EXAMS||[], opened=!!LOCK_INFO;
+  const exN=pred=>ex.filter(e=>(e.kind==='pred')===pred);
+  const qN=l=>l.reduce((s,e)=>s+e.q.length,0);
+  const isT=!!(LOCK_INFO&&LOCK_INFO.role==='teacher'&&LOCK_INFO.ms);
+  const nLesson=(window.LESSON||[]).length;
+
+  const modes=[
+    {id:'learn',kind:'learn',icon:'📖',title:next<0?'배우기 다시 보기':(done?'이어서 배우기':'배우기부터 시작'),
+     desc:`${nCh}단원 · 정답이 다 적혀 있어 맞힐 필요 없음 · `+(next<0?'모두 끝냄 ✓':`${next+1}단원 「${CHAPTERS[next].title}」부터`),
+     badge:`${done} / ${nCh}`, onClick:()=>startLearn(next<0?0:next)},
+    {id:'g1',kind:'game',icon:'🧩',title:'8대 공정 라인 세우기',desc:'웨이퍼가 지나가는 순서대로 공정을 놓아 순서를 몸으로 외워요',badge:bk('g1'),onClick:startOrder},
+    {id:'g2',kind:'game',icon:'🚨',title:'설비 이상 진단실',desc:'「챔버 압력이 안 떨어져요」 같은 증상을 보고 원인·조치를 골라요',badge:bk('g2'),onClick:startDiag},
+    {id:'g3',kind:'game',icon:'📐',title:'설비 계산소',desc:'MTBF·가동률·OEE·신뢰도·공압 출력·옴의 법칙을 직접 계산해요',badge:bk('g3'),onClick:startCalc},
+    {id:'test',kind:'practice',icon:'🎯',title:'빠른 점검 20문항',desc:'전 단원 골고루 · 시간 제한 없음 · 고르면 바로 정답·해설',badge:bk('test'),onClick:startTest},
+    {id:'mock',kind:'exam',icon:'🏁',title:'실전 모의고사',desc:'실제 필기와 같은 60문항 · 60분 · 60점 합격 · 출제 비중대로 단원 배분',badge:bk('mock'),primary:true,onClick:startMock},
+    {id:'past',kind:'exam',icon:'📜',title:'기출 · 예상문제',
+     desc: ex.length ? `기출 ${exN(false).length}회 · 예상 ${exN(true).length}회 — 아래 회차 목록에서 골라요` : '🔒 암호를 넣어야 열려요 — 위 잠금 칸에 코드를 넣으세요',
+     onClick:()=>{const s=document.querySelector(ex.length?'[data-sec=rounds]':'[data-sec=lock]');
+       if(s)s.scrollIntoView({behavior:'smooth',block:'start'});
+       const i=$('lockPw'); if(!ex.length&&i)setTimeout(()=>i.focus(),350);}}
+  ];
+
+  const secs=[];
+  secs.push({id:'fab',type:'node',title:'🏭 MY FAB LINE',desc:'배우기를 끝낼수록 웨이퍼가 라인을 지나갑니다',nodes:[$('fabline')]});
+  secs.push({id:'chap',type:'list',fold:true,title:'📖 배우기 — 단원 고르기',desc:`${done} / ${nCh} 끝냄`,
+    items:CHAPTERS.map((c,i)=>({id:'chap:'+c.id,kind:'learn',title:`${c.icon} ${i+1}. ${c.title}`,
+      meta:`${c.sub} · ${c.cards.length}쪽`,badge:learned[c.id]?'✓ 완료':'',onClick:()=>startLearn(i)}))});
+  if(ex.length){
+    examMixInit();
+    const items=[];
+    [{pred:false,g:'📜 기출문제',note:'실제 출제된 문항 그대로'},
+     {pred:true, g:'📝 예상문제 1~9회',note:'예상문제(실제 출제 아님)'}].forEach(G=>{
+      const l=exN(G.pred); if(!l.length)return;
+      const grp=`${G.g} — ${l.length}회차 · ${qN(l)}문항`;
+      l.forEach(e=>items.push({id:'round:'+e.id,group:grp,kind:'exam',title:(G.pred?'📝 ':'📜 ')+e.title,
+        meta:`${e.sub} · ${G.note}`,badge:best['ex_'+e.id]!=null?`최고 ${best['ex_'+e.id]}점`:'',onClick:()=>startExam(e.id)}));
+    });
+    secs.push({id:'rounds',type:'list',title:'📜 기출 · 예상문제 풀어보기',desc:'실제 시험 화면 · 60분 · 다 풀고 제출하면 채점',items,
+      after(body){
+        const box=document.createElement('div');box.className='ch-opt';
+        box.innerHTML=`<label class="ch-check"><input type="checkbox" data-ch="mix"${$('examMix').checked?' checked':''}><span>문제·보기 순서 섞기</span></label>`+
+          `<div class="ch-onote">${$('examMixNote').innerHTML}</div>`;
+        box.querySelector('input').onchange=e=>{$('examMix').checked=e.target.checked;};
+        body.insertBefore(box,body.firstChild);
+      }});
+  }else{
+    secs.push({id:'rounds',type:'html',title:'📜 기출 · 예상문제 풀어보기',
+      html:'<div class="ch-muted">🔒 기출 170문항(2014·2015·실전 모의)과 예상문제 540문항은 <b>암호를 넣어야</b> 열립니다. '+
+           '위 잠금 칸에 이번 주 학생 코드나 교사용 암호를 넣으세요.</div>'});
+  }
+  secs.push({id:'more',type:'list',title:'📎 함께 쓰는 도구',items:[
+    {id:'practical',kind:'link',title:'🔧 반도체설비보전 실기 마스터',meta:'실기 작업형(장비조립·장비제어) 연습 — 새 창',
+     href:'https://hongyul67-cpu.github.io/semicon-practical-master/',target:'_blank'}]});
+
+  CBTHome.render({
+    tool:'반도체설비보전 마스터', icon:'🔬', sub:'반도체설비보전기능사 필기 · 배우기 → 게임 → 연습 → 실전',
+    links: window.Rank ? [{id:'rank',text:'🏆 계급표',onClick:openRank}] : [],
+    stats:[{value:'60문항',label:'필기 · 4지 선다'},{value:'60분',label:'제한 시간'},{value:'60점',label:'합격(과락 없음)'},
+           {value:`${done} / ${nCh}`,label:'배우기 끝낸 단원'}]
+      .concat(rk&&rk.tier?[{value:rk.tier.full||rk.tier.name,label:'내 계급',sub:(rk.rp||0)+' RP'}]:[]),
+    notice:'예전 이름은 <b>반도체장비유지보수기능사</b>, 2024년부터 <b>반도체설비보전기능사</b>입니다. '+
+      '처음이면 <b>📖 배우기</b>부터 — 정답이 다 적혀 있어 맞힐 필요가 없어요. 게임으로 손에 익히고, 마지막에 시험을 봅니다.',
+    lock: opened
+      ? {open:true,title:`교재 문항${BOOK_N?' '+BOOK_N+'개':''} · 기출 · 예상문제 열림 — 빠른 점검·실전 모의고사에 함께 출제(문제은행 ${BANK.length}문항)`}
+      : {title:`교재 문제은행 <span id="lockN">${BOOK_N?BOOK_N+'문항':''}</span> · 기출 · 예상문제`,
+         desc:'교재에서 옮긴 문항과 기출·예상문제는 <b>암호나 이번 주 코드</b>를 넣어야 열립니다. '+
+              '풀리면 빠른 점검·실전 모의고사 출제에 함께 들어가고, 아래에 회차 목록이 생깁니다.',
+         html:'<div class="ch-row"><input class="ch-input" id="lockPw" type="password" autocomplete="off" placeholder="8자 · 이번 주 코드 또는 이름번호" style="flex:1;min-width:150px">'+
+              '<button type="button" class="ch-btn pri" data-ch="lockGo" id="lockGo">열기</button></div>'+
+              '<div class="ch-muted" id="lockMsg" style="margin-top:8px"></div>',
+         after(el){
+           const inp=el.querySelector('#lockPw'), go=()=>unlockBank(inp.value.replace(/\s+/g,''));
+           el.querySelector('#lockGo').onclick=go;
+           inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+         }},
+    modes, sections:secs,
+    teacher:{
+      html:`<div class="ch-row"><button type="button" class="ch-btn" data-ch="board" id="chBoard">📽️ 수업 슬라이드 열기${nLesson?' · '+nLesson+'장':''}</button></div>`+
+        '<div class="ch-muted" style="margin:6px 0 4px">큰 화면 전용 — 화면 위에 바로 판서(펜·형광펜·지우개), 타이머 · 번호 뽑기 · 가리개. '+
+        '교재 도해를 요점 → <b>발문</b> → 즉석 퀴즈로 진행합니다.</div>'+
+        (isT?'<div class="ch-note" id="chWeek" style="margin:10px 0 4px">🔑 이번 주 학생 코드 계산 중…</div>':''),
+      nodes:[$('examPrint')],
+      after(el){
+        el.querySelector('#chBoard').onclick=openBoard;
+        if(isT) weekCode(LOCK_INFO.ms,mondayOf(new Date())).then(c=>{const w=el.querySelector('#chWeek');
+          if(w)w.innerHTML=`🔑 이번 주 학생 코드 — <b>${prettyCode(c)}</b> (이번 월요일~다음 월요일 7일)`;}).catch(()=>{});
+      }},
+    foot:'※ 단원 구성은 이 종목 표준 문제집의 10개 Part(반도체 입문 / 사진 / 식각 / 확산 / CVD·PVD·ALD / 세정과 CMP / 조립 / 자동화 / 공유압 / 안전관리)와 공개 직무모형에 맞췄습니다. '+
+      '<b>「빠른 점검·실전 모의고사」에 나오는 문항은 개념을 바탕으로 직접 만든 것</b>이고, '+
+      '<b>기출 170문항(2014·2015 각 60 + 실전 모의 50)과 교재 문제은행 608문항은 실제 출제·교재 문항</b>입니다. '+
+      '예상문제 1~9회 540문항은 에듀채널 예상문제집(현행 출제기준 2024~2028)을 옮긴 것으로, 실제 출제 문항은 아닙니다.'
+  });
+  renderFab();                                // 보이는 뒤에 그려야 폭(clientWidth)을 잰다
+  if(window.PrintExam)PrintExam.refresh();    // 교사로 열렸으면 「시험지 PDF」 단추
+}
+
 document.querySelectorAll('[data-go]').forEach(b=>{
   b.onclick=()=>{const g=b.dataset.go;
     if(g==='g1')startOrder(); else if(g==='g2')startDiag();
@@ -1922,7 +2060,7 @@ function timeUp(){
   g.i=g.items.length;finish();
 }
 function beginQuiz(mode,items){
-  if((mode==='mock'||mode==='exam')&&window.CBTExam)return cbtStart(mode,items);
+  if((mode==='mock'||mode==='exam'||mode==='test')&&window.CBTExam)return cbtStart(mode,items);   // 빠른 점검은 연습 화면(practice)
   stopTimer();
   g={mode,items,i:0,correct:0,wrong:[],t0:Date.now(),answered:false};
   $('hud').innerHTML='';
@@ -1940,20 +2078,23 @@ function cbtStart(mode,items){
   stopTimer();
   g={mode,items,i:0,correct:0,wrong:[],t0:Date.now(),answered:false};
   const ex=mode==='exam'?(window.EXAMS||[]).find(x=>x.id===examId):null;
-  const mix=examMixOn;
+  const mix=examMixOn, prac=mode==='test';
   CBTExam.start({tool:'반도체설비보전기능사 필기',
-    title:mode==='mock'?'실전 모의고사 (문제은행 '+items.length+'문항)':((ex?ex.title:modeLabel('exam'))+(mix?' · 섞어서':'')),
+    title:prac?'빠른 점검 (20문항)':mode==='mock'?'실전 모의고사 (문제은행 '+items.length+'문항)':((ex?ex.title:modeLabel('exam'))+(mix?' · 섞어서':'')),
     items:items.map((x,i)=>({q:x.q||x.s,o:x.o,a:x.a,e:x.e,img:x.img,no:i+1})),
-    minutes:MOCK_MIN, pass:{score:60}, calc:true,
+    practice:prac, minutes:prac?undefined:MOCK_MIN, pass:prac?false:{score:60}, calc:true,
     img:it=>encUrl(it.img),
+    /* 문제 안 〈보기〉 상자·수식 상자 — 도구 화면은 어두운 색이라 시험 화면(흰 바탕)에 맞게 */
+    css:'.cx-root .bogi{margin:10px 0 2px;padding:10px 13px;background:#f6f8fb;border:1px solid #d9dee6;border-radius:8px;font-weight:500;line-height:1.75;color:#1b2430}'+
+        '.cx-root .eqb{background:#f6f8fb;border:1px solid #d9dee6;border-left:3px solid #1f6feb;color:#1b2430}',
     retryText:mode==='exam'?'같은 회차 다시':'새 문제로 다시',
-    onRetry:()=>{ if(mode==='exam')startExam(examId,mix); else startMock(); },
+    onRetry:()=>{ if(mode==='exam')startExam(examId,mix); else if(prac)startTest(); else startMock(); },
     onExit:goHome,
     onFinish:res=>{
       g.correct=res.correct; g.wrong=[]; g.t0=Date.now()-res.sec*1000;
       items.forEach((it,i)=>{const a=res.answers[i];
         if(a==null||[].concat(it.a).indexOf(a)<0)g.wrong.push({n:i+1,q:it.q||it.s,a:it.o[[].concat(it.a)[0]],e:it.e});});
-      const key=mode==='exam'?'ex_'+examId:'mock';
+      const key=mode==='exam'?'ex_'+examId:mode;   // test·mock
       if(best[key]==null||res.score>best[key]){best[key]=res.score;store.set('best',best);}
       let rk=null;
       if(window.Rank){ try{ rk=Rank.award(res.score,{mode:modeLabel(mode)}); }catch(e){} }
@@ -2462,8 +2603,11 @@ async function loadExams(ck){
 }
 
 async function unlockBank(pw,quiet){
-  const msg=$('lockMsg');
-  const say=(t,c)=>{if(!quiet||c==='bad'){msg.innerHTML=t;msg.style.color=c==='bad'?'var(--bad)':(c==='ok'?'var(--good)':'var(--dim)');}};
+  /* 새 첫 화면이 떠 있으면 그 잠금 칸에(밝은 바탕 색), 아니면 예전 칸에 알린다 */
+  const nu=!!(window.CBTHome&&homeOnceDone);
+  const msg=$('lockMsg')||{style:{}};
+  const say=(t,c)=>{if(!quiet||c==='bad'){msg.innerHTML=t;
+    msg.style.color=c==='bad'?(nu?'#c92a2a':'var(--bad)'):(c==='ok'?(nu?'#2b8a3e':'var(--good)'):(nu?'#5a6878':'var(--dim)'));}};
   try{
     say('여는 중…');
     const blob=await (await fetch('bank.enc',{cache:'no-store'})).json();
@@ -2501,7 +2645,8 @@ async function unlockBank(pw,quiet){
       extra=`<br><b style="color:var(--gold)">이번 주 학생 코드 — ${prettyCode(c)}</b>`;
     }
     say(`✅ 교재 문항 ${added}개가 열렸습니다. 이제 문제은행 <b>${BANK.length}문항</b>에서 출제됩니다.${extra}`,'ok');
-    $('lockPw').value='';renderHome();
+    if($('lockPw'))$('lockPw').value='';
+    if($('scHome')&&!$('scHome').classList.contains('hidden'))renderHome();   // 다른 화면에 있을 때(자동 해제가 늦게 끝남) 첫 화면을 끼워 띄우지 않는다
     return true;
   }catch(e){
     const m=e&&e.message;
@@ -2515,8 +2660,9 @@ async function unlockBank(pw,quiet){
 $('lockGo').onclick=()=>unlockBank($('lockPw').value.replace(/\s+/g,''));
 $('lockPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('lockGo').click();});
 /* 문항 수 표시 + 이전에 열었으면 자동 해제 */
-fetch('bank.enc',{cache:'no-store'}).then(r=>r.json()).then(b=>{$('lockN').textContent=(b.n||'')+'문항';})
-  .catch(()=>{$('lockN').textContent='(준비 중)';});
+fetch('bank.enc',{cache:'no-store'}).then(r=>r.json()).then(b=>{BOOK_N=b.n||null;
+    ['lockN','lockN-old'].forEach(id=>{const n=$(id); if(n)n.textContent=(b.n||'')+'문항';});})
+  .catch(()=>{const n=$('lockN')||$('lockN-old'); if(n)n.textContent='(준비 중)';});
 /* 이 도구에서 쓰던 것 → 공용 것 순서로 조용히 시도한다 */
 (function(){try{
   const a=localStorage.getItem(LOCK_KEY), b=localStorage.getItem(SHARED_KEY), t=[];
