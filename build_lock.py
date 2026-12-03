@@ -139,7 +139,8 @@ def main():
     # 3) 교재에서 크롭한 그림 - 같은 CK 로 한 장씩 (화면에서 필요할 때만 받아서 푼다)
     #    코드가 실제로 참조하는 것만 굽는다. 안 쓰는 크롭까지 올릴 이유가 없다.
     used = set()
-    for fn in ("lesson.js", "exams.js"):
+    # bank_book.js(교재 문항)도 훑는다 — 빠뜨려서 교재 5장 그림 18장이 enc/ 에 없던 일(2026-12-03 발견)
+    for fn in ("lesson.js", "exams.js", "bank_book.js"):
         fp = os.path.join(HERE, fn)
         if os.path.exists(fp):
             used |= set(re.findall(r"img:'([^']+)'", io.open(fp, encoding="utf-8").read()))
