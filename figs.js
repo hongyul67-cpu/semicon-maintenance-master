@@ -370,7 +370,7 @@ var FIGS = (function () {
       s += rect(30, 82, 80, 14, PR, { c: C.purple, w: 1 }) + rect(150, 82, 80, 14, PR, { c: C.purple, w: 1 });
       s += F.dim(110, 64, 150, 64, '폭', { off: 16, size: 14 });
       s += F.dim(150, 96, 150, 180, '', { off: 26, side: -1 }) + t(196, 138, '깊이', { size: 14, b: 1, c: C.blue });
-      s += callout(60, 72, 52, 36, '마스크도 조금 깎임', { c: C.red, tc: C.red, a: 's', size: 13 });
+      s += callout(60, 72, 52, 20, '마스크도 조금 깎임', { c: C.red, tc: C.red, a: 's', size: 13 });   /* 「폭」 치수 글자를 덮어 위로 (12-08 검수) */
       s += t(70, 140, '막', { a: 'm', size: 15, c: C.green, b: 1 });
       /* 식 */
       s += box(262, 60, 204, 70, { fill: C.blueL, c: C.blue });
