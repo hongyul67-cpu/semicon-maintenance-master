@@ -1773,7 +1773,7 @@ function openRank(){
   <div class="card">
     <div class="sect" style="margin-top:0">계급 사다리</div>
     <table class="rk-tbl">${Rank.tiers.map((t,i)=>{const nx=Rank.tiers[i+1];
-      return `<tr${i===r.tier.idx?' class="cur"':''}><td>${t.icon} <b style="color:${t.c}">${t.name}</b>${i===r.tier.idx?' <span class="note">← 현재</span>':''}</td>
+      return `<tr${i===r.tier.idx?' class="cur"':''}><td>${t.icon} <b style="color:color-mix(in srgb,${t.c} 55%,#1c2430)">${t.name}</b>${i===r.tier.idx?' <span class="note">← 현재</span>':''}</td>
         <td>${t.min} ${nx?`~ ${nx.min-1}`:'이상'} RP</td></tr>`;}).join('')}</table>
     <p class="note" style="margin-top:8px">골드부터는 세부 계급이 Ⅳ→Ⅰ로 나뉩니다.</p>
   </div>
