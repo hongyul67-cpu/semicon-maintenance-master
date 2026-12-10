@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웨이퍼 공정 전후 상태도</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#182d35;font:16px/1.55 "맑은 고딕",sans-serif}main{max-width:840px;margin:auto;padding:16px}section,header{background:white;border:1px solid #bfd2d5;border-radius:10px;padding:clamp(13px,3vw,26px);margin:10px 0}h1,h2,h3{margin:.25em 0 .6em;line-height:1.36}p{margin:.6em 0}a{color:#075966}nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,nav a{font:inherit;color:#124d57;background:#eef8f8;border:1px solid #72979c;border-radius:6px;padding:6px 11px;cursor:pointer}button:disabled{opacity:.5}button.save{background:#165c66;color:white}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #245b89;outline-offset:2px}.slide,.record{background:#eff6f5;border-left:4px solid #24727b;padding:12px;margin:8px 0}fieldset{border:1px solid #acbfc5;border-radius:6px;padding:11px;margin:13px 0;min-width:0}legend{font-weight:bold}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #9db2b8;text-align:center;padding:5px}th{background:#e9f2f2}.log{font-size:.93rem}.log th,.log td{padding:4px 3px}.row>label{flex:1 1 120px;min-width:0}input,textarea{font:inherit;color:inherit;border:1px solid #829da2;border-radius:4px;max-width:100%;padding:4px;display:block;width:100%}label{display:block;margin:6px 0}textarea{min-height:54px}.note{font-size:.93rem}@media(max-width:480px){main{padding:8px}table{font-size:.88rem}.log{font-size:.83rem}.log th,.log td{padding:4px 2px}}
+@page{size:A4 portrait;margin:13mm}@media print{body{background:white;font-size:10.5pt;color:black}main{max-width:none;padding:0}main>:not(#worksheet),#worksheet button{display:none}#worksheet{padding:0;margin:0;border:0}#worksheet td{height:8mm}#worksheet .log th,#worksheet .log td{padding:2px}.note{font-size:10pt}}
+.space{border:1px solid #9db2b8;padding:8px;min-height:4em}.line{border-bottom:1px solid #879fa5;min-height:3em}
+#worksheet table{table-layout:fixed}#worksheet td{height:2em}#worksheet th,#worksheet td{overflow-wrap:anywhere}
+.record h3{color:#14545a}.log tbody tr:nth-child(even){background:#ebf5f4}.log td:first-child{font-weight:600}
+.cut{display:block;width:100%;max-width:420px;height:auto;margin:6px auto;background:white;border:1px solid #c6d6d9;border-radius:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;margin:4px 0}.legend span::before{content:"";display:inline-block;width:14px;height:12px;margin-right:5px;vertical-align:-1px;border:1px solid #556}
+.l-si::before{background:#a9b2b8}.l-dope::before{background:#5f86ad}.l-ox::before{background:#9fd0ee}.l-pr::before{background:#f0b35a}.l-lit::before{background:#fbe3b8;border-style:dashed!important}
+.flow{font-weight:600;background:#f6f9f9;border:1px dashed #87a1a6;border-radius:6px;padding:8px}
+@media print{#worksheet .space{min-height:18mm}#worksheet .line{min-height:13mm}#worksheet td{height:9mm}}
+</style></head>
+<body><main><header><p>반도체설비보전 1~3차시 · 학기 1~3주</p><h1>웨이퍼 공정 전후 상태도</h1><p>웨이퍼 단면을 공정 앞뒤로 비교해 층을 더했는지, 일부를 덜어냈는지, 성질만 바뀌었는지 구별하고 한 층의 패턴을 만드는 순서를 이유와 함께 연결하세요.</p>
+<nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav>
+<p><a href="index.html">과목 홈</a> · <a href="https://hongyul67-cpu.github.io/semicon-practical-master/">실기 마스터</a></p></header>
+<section id="slides"><h2>설명 슬라이드</h2><div class="slide" aria-live="polite"><h3 id="heading"></h3><p id="bodyText"></p><p id="ask"></p></div>
+<nav aria-label="슬라이드 이동"><button type="button" id="prev">이전 슬라이드</button><span id="position"></span><button type="button" id="next">다음 슬라이드</button></nav></section>
+<section id="worksheet"><h2>웨이퍼 공정 전후 상태도 학습지</h2><p>반도체설비보전 1~3차시 · 학기 1~3주　반 ____　번호 ____　이름 __________</p>
+<p>1주 · 아래 단면은 마스크가 가린 영역 A와 빛이 지나간 영역 B를 나란히 그린 것입니다. 앞뒤 단면을 비교해 공정 이름과 바뀐 상태(더함·덜어냄·성질 바뀜)를 적으세요.</p>
+<table class="log"><colgroup><col style="width:14%"><col style="width:30%"><col style="width:30%"><col></colgroup><tr><th>변화</th><th>앞 단면 (B 영역 위에서부터)</th><th>뒤 단면 (B 영역 위에서부터)</th><th>공정 이름 · 바뀐 상태</th></tr>
+<tr><th>①</th><td>실리콘</td><td>산화막 / 실리콘</td><td></td></tr>
+<tr><th>②</th><td>산화막 / 실리콘</td><td>감광액 / 산화막 / 실리콘</td><td></td></tr>
+<tr><th>③</th><td>감광액 / 산화막 / 실리콘</td><td>빛 받은 감광액 / 산화막 / 실리콘</td><td></td></tr>
+<tr><th>④</th><td>빛 받은 감광액 / 산화막 / 실리콘</td><td>산화막 / 실리콘</td><td></td></tr></table>
+<p>2주 · 섞인 카드를 한 층 패턴의 순서로 놓으세요: 식각 · 노광 · 산화 · 애싱 · 감광액 도포 · 현상</p>
+<div class="space">세정 → </div>
+<p class="line">현상 전에 노광이 먼저 있어야 하는 이유</p>
+<p>3주 · 짝의 순서도: <span class="flow">세정 → 산화 → 감광액 도포 → 식각 → 노광 → 현상 → 애싱</span></p>
+<p class="line">거꾸로 놓인 단계와 바로잡은 순서</p><p class="line">짝의 순서대로 하면 애싱 뒤 B 영역에 남는 층</p>
+<button type="button" id="print">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제 · 웨이퍼 공정 전후 상태도</h2><p>한 장의 웨이퍼가 장면 0부터 장면 7까지 차례로 바뀐 가상 단면 기록입니다. 장면에는 공정 이름을 적지 않았습니다. 앞뒤 장면의 층을 비교하세요.</p>
+<div class="record" aria-live="polite"><h3 id="event"></h3><div id="cutHost"></div><div class="legend" aria-hidden="true"><span class="l-si">실리콘</span><span class="l-dope">불순물이 들어간 실리콘</span><span class="l-ox">산화막</span><span class="l-pr">감광액</span><span class="l-lit">빛 받은 감광액</span></div><div id="liveLog"></div></div>
+<nav aria-label="자료 이동"><button type="button" id="back">이전 장면</button><span id="step"></span><button type="button" id="forward">다음 장면</button></nav>
+<form id="form"><fieldset><legend>제출자</legend><div class="row"><label>반<input required name="cls" maxlength="30"></label><label>번호<input required name="num" maxlength="15"></label><label>이름<input required name="student" maxlength="30"></label></div></fieldset>
+<fieldset><legend>1주 · 공정별 상태 카드</legend><label>장면 0→1부터 6→7까지 일곱 번의 변화마다 공정 이름과 바뀐 상태(층을 더함·일부를 덜어냄·성질만 바뀜)를 한 줄씩 적으세요.<textarea name="card" maxlength="900" required></textarea></label></fieldset>
+<fieldset><legend>2주 · 앞 단계가 필요한 이유</legend><label>장면 3→4와 장면 4→5에서, 바로 앞 단계의 결과가 없으면 다음 단계가 B 영역만 바꿀 수 없는 이유를 각각 적으세요.<textarea name="reason" maxlength="700" required></textarea></label></fieldset>
+<fieldset><legend>3주 · 더함과 덜어냄 구별</legend><label>B 영역의 층 수가 늘어난 변화, 줄어든 변화, 층 수는 그대로이고 성질만 바뀐 변화를 장면 번호로 나누고 근거가 된 층을 적으세요.<textarea name="addcut" maxlength="700" required></textarea></label></fieldset>
+<fieldset><legend>3주 · 짝의 순서도 고치기</legend><p class="flow">세정 → 산화 → 감광액 도포 → 식각 → 노광 → 현상 → 애싱</p><label>거꾸로 놓인 단계를 찾아 바로잡은 순서를 쓰고, 짝의 순서대로 하면 애싱 뒤 B 영역 단면이 어떻게 남는지 층으로 설명하세요.<textarea name="fix" maxlength="700" required></textarea></label></fieldset>
+<fieldset><legend>독립 연습 · 새 막으로 같은 창 내기</legend><label>산화 대신 질화막을 증착해 B 영역에 같은 창을 내려고 합니다. 증착부터 애싱까지 단계마다 B 영역의 뒤 단면을 한 줄씩 적으세요.<textarea name="newcase" maxlength="900" required></textarea></label></fieldset>
+<p>모든 장면을 확인한 뒤 답안을 내려받아 선생님이 안내한 곳에 제출하세요.</p><button type="submit" class="save">답안 파일 내려받기</button><p id="status" role="status"></p></form></section></main>
+<script>
+const deck=[
+["1주 · 단면을 앞뒤로 비교하기","웨이퍼 공정은 표면을 세 가지 방식으로 바꿉니다. 새 층을 위에 더하거나, 있던 층의 일부를 덜어 내거나, 두께는 그대로 두고 성질만 바꿉니다. 같은 자리의 단면을 공정 앞과 뒤로 나란히 놓고 맨 위 층과 층 수를 비교합니다.","앞뒤 단면에서 층 수가 같다면 아무 공정도 일어나지 않았다고 말할 수 있을까요?"],
+["1주 · 공정 이름과 바뀐 상태","산화와 증착은 막을 더하고, 감광액 도포도 감광액 층을 더합니다. 식각은 드러난 막을 깎아 덜어 내고, 애싱은 다 쓴 감광액을 산소 플라즈마로 태워 없앱니다. 노광은 빛을 받은 감광액의 성질을, 이온주입은 실리콘의 전기적 성질을 바꿉니다. 양성 감광액은 현상하면 빛 받은 곳이 녹아 없어집니다.","식각과 애싱은 둘 다 덜어 내는 공정입니다. 무엇을 덜어 내는지로 어떻게 구별할까요?"],
+["2주 · 한 층 패턴을 만드는 순서","산화막에 창을 하나 내는 예시 순서는 세정 → 산화 → 감광액 도포 → 노광 → 현상 → 식각 → 애싱입니다. 마스크가 가린 영역 A와 빛이 지나간 영역 B를 함께 따라가면, A에는 산화막이 남고 B에는 실리콘이 드러납니다.","세정을 맨 앞에 두는 까닭은 무엇일까요? 표면에 먼지가 남으면 다음 층이 어떻게 될지 생각해 보세요."],
+["2주 · 앞 단계가 다음 단계에 필요한 이유","노광으로 B의 감광액 성질이 바뀌어야 현상액이 B만 녹일 수 있습니다. 현상으로 B의 산화막이 드러나야 식각이 B만 깎고, A는 남은 감광액이 막아 줍니다. 감광액은 식각 동안 보호막 역할을 마친 뒤에 애싱으로 없앱니다.","노광을 건너뛰고 현상하면 A와 B의 감광액은 어떻게 될까요?"],
+["3주 · 더한 장면과 덜어 낸 장면 구별","B 영역만 보고 층 수가 늘었는지, 줄었는지, 그대로인지 셉니다. 층 수가 그대로여도 감광액이 빛을 받았거나 실리콘에 불순물이 들어가면 성질이 바뀐 장면입니다. 이때 산화막은 이온주입을 막아 A의 실리콘을 그대로 둡니다.","장면에서 두께는 같고 색만 바뀌었다면 어떤 종류의 변화로 분류하나요?"],
+["3주 · 순서가 뒤바뀌면 남는 단면","식각을 노광과 현상보다 먼저 하면, 식각하는 동안 감광액이 A와 B를 모두 덮고 있어 산화막이 깎이지 않습니다. 그 뒤 노광·현상·애싱을 해도 감광액만 없어지고 B에는 산화막이 그대로 남아 창이 생기지 않습니다. 짝의 순서도는 단계마다 B 영역의 뒤 단면을 적어 보며 고칩니다.","짝의 순서도에서 어느 단계 뒤부터 단면이 예시와 달라지나요?"]];
+const SI={n:'실리콘',c:'#a9b2b8',h:30},DOPE={n:'불순물이 들어간 실리콘',c:'#5f86ad',h:30},OX={n:'산화막',c:'#9fd0ee',h:16},PR={n:'감광액',c:'#f0b35a',h:22},LIT={n:'빛 받은 감광액',c:'#fbe3b8',h:22,dash:true};
+const scenes=[
+ ['장면 0 · 세정한 웨이퍼',[SI],[SI]],
+ ['장면 1',[OX,SI],[OX,SI]],
+ ['장면 2',[PR,OX,SI],[PR,OX,SI]],
+ ['장면 3',[PR,OX,SI],[LIT,OX,SI]],
+ ['장면 4',[PR,OX,SI],[OX,SI]],
+ ['장면 5',[PR,OX,SI],[SI]],
+ ['장면 6',[OX,SI],[SI]],
+ ['장면 7',[OX,SI],[DOPE]]];
+const fields=[["card","1주 · 공정별 상태 카드"],["reason","2주 · 앞 단계가 필요한 이유"],["addcut","3주 · 더함과 덜어냄 구별"],["fix","3주 · 짝의 순서도 고치기"],["newcase","독립 연습 · 새 막으로 같은 창 내기"]];
+const toolKey='waferflow',taskName='반도체 웨이퍼 공정 전후 상태도';
+const el=id=>document.getElementById(id),form=el('form');
+let slide=0;
+function drawSlide(){const [title,text,ask]=deck[slide];el('heading').textContent=title;el('bodyText').textContent=text;el('ask').textContent=ask;el('prev').disabled=slide===0;el('next').disabled=slide===deck.length-1;el('position').textContent=(slide+1)+' / '+deck.length}
+el('next').onclick=()=>{slide++;drawSlide()};el('prev').onclick=()=>{slide--;drawSlide()};drawSlide();
+el('print').onclick=()=>window.print();
+const NS='http://www.w3.org/2000/svg';
+function node(tag,attrs,text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text)n.textContent=text;return n}
+function drawCut(a,b,title){
+ const svg=node('svg',{viewBox:'0 0 360 150',class:'cut',role:'img','aria-label':title+' 단면 그림 — 아래 표에 같은 내용'});
+ const base=120;
+ [['영역 A · 마스크가 가린 곳',a,30],['영역 B · 빛이 지나간 곳',b,190]].forEach(([label,stack,x])=>{
+  let y=base;
+  for(const layer of [...stack].reverse()){
+   y-=layer.h;
+   svg.append(node('rect',{x,y,width:140,height:layer.h,fill:layer.c,stroke:'#445','stroke-width':1,'stroke-dasharray':layer.dash?'5 3':'none'}));
+   svg.append(node('text',{x:x+70,y:y+layer.h/2+4,'text-anchor':'middle','font-size':10.5,fill:layer===DOPE?'#fff':'#122'},layer.n));
+  }
+  svg.append(node('text',{x:x+70,y:base+20,'text-anchor':'middle','font-size':11,fill:'#173'},label));
+ });
+ return svg;
+}
+function renderTable(host,a,b){
+ const table=document.createElement('table');table.className='log';const head=table.createTHead().insertRow();
+ for(const t of ['영역','위에서부터 층','층 수']){const th=document.createElement('th');th.scope='col';th.textContent=t;head.append(th)}
+ const body=table.createTBody();
+ for(const [name,stack] of [['A · 마스크가 가린 곳',a],['B · 빛이 지나간 곳',b]]){const row=body.insertRow();row.insertCell().textContent=name;row.insertCell().textContent=stack.map(l=>l.n).join(' / ');row.insertCell().textContent=stack.length}
+ host.replaceChildren(table);
+}
+const visited=new Set();
+let step=0;
+function showRecord(){
+ visited.add(step);
+ const [title,a,b]=scenes[step];
+ el('event').textContent=title;
+ el('cutHost').replaceChildren(drawCut(a,b,title));
+ renderTable(el('liveLog'),a,b);
+ el('step').textContent=(step+1)+' / '+scenes.length;
+ el('back').disabled=step===0;
+ el('forward').disabled=step===scenes.length-1;
+}
+el('back').onclick=()=>{step--;showRecord()};
+el('forward').onclick=()=>{step++;showRecord()};
+showRecord();
+const val=n=>form.elements[n].value.trim();
+function collect(){return fields.map(([name,title])=>title+' · '+val(name))}
+let prior='',id='';
+form.onsubmit=e=>{
+ e.preventDefault();
+ for(const field of form.querySelectorAll('[required]')){if(!field.value.trim()){field.focus();el('status').textContent='빈칸을 작성하세요.';return}}
+ if(visited.size!==scenes.length){el('status').textContent='단면 기록을 장면 7까지 확인하세요.';el('forward').focus();return}
+ const answer={type:'practice-answer-v1',tool:toolKey,task:taskName,cls:val('cls'),num:val('num'),name:val('student'),answers:collect()};
+ const signature=JSON.stringify(answer);if(prior!==signature){id=crypto.randomUUID();prior=signature}answer.id=id;
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+ link.href=url;link.download=(taskName+'_'+answer.cls+'_'+answer.num+'_'+answer.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);el('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
+};
+</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
