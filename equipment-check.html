@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>설비별 점검 근거표 · 반도체설비보전</title><style>:root{--accent:#17615a}:root{--ink:#172d36;--line:#b4c4c8}*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:1rem/1.65 "맑은 고딕",system-ui,sans-serif}main{max-width:54rem;margin:auto;padding:1rem}header,section{border:1px solid var(--line);border-radius:.8rem;background:white;padding:clamp(1rem,3vw,1.7rem);margin-bottom:1rem}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.4rem}h3{font-size:1.08rem}a{color:var(--accent)}nav,.controls,.student{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}nav a,button{font:inherit;font-weight:650;background:white;color:var(--accent);border:1px solid var(--accent);border-radius:.45rem;padding:.4rem .7rem;cursor:pointer}button[type=submit]{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}.slide,.source{background:#f0f5f5;padding:1rem;margin:.55rem 0 1rem;border-left:4px solid var(--accent)}.source p:last-child{margin-bottom:0}table{border-collapse:collapse;width:100%;margin:.3rem 0 .6rem}td,th{border:1px solid var(--line);padding:.18rem .4rem;text-align:left}caption{text-align:left;font-size:.88em}.student label{flex:1 1 6rem;min-width:0}label{display:block;font-weight:bold;margin:.6rem 0}label small{display:block;font-weight:normal}input,textarea{width:100%;max-width:100%;font:inherit;padding:.42rem;border:1px solid #80959a;border-radius:.35rem}textarea{display:block;min-height:4rem;resize:vertical}.paper{display:none}.sheet-list{padding-left:1.55rem}.sheet-list li{margin:.45rem 0}.course{font-weight:bold;color:var(--accent)}@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:white;font-size:9.5pt;line-height:1.3}main{padding:0}header,#slides,#assignment,button,.screen{display:none!important}#worksheet{border:0;margin:0;padding:0}.paper{display:block}.source{padding:2.5mm;margin:2mm 0 3mm;border:1px solid #8f9fa2}.source h3{font-size:10pt}h2{font-size:16pt}.sheet-list{margin:2mm 0}.sheet-list li{margin:1mm 0;break-inside:avoid}.sheet-list li:after{content:'';display:block;height:10mm;border-bottom:1px solid #819293}.source p{margin:1mm 0}td,th{padding:1mm}h3{margin:1mm 0}}
+#filled{display:none}@media print{body.filled-mode #worksheet{display:none}body.filled-mode #filled{display:block;border:0;padding:0}#filled dl{margin:0}#filled dt{font-weight:bold;color:var(--accent);border-bottom:1px solid #aaa;margin-top:2mm}#filled dd{margin:.8mm 0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}#filled p{margin-bottom:2mm}}#experiment .bench{border:1px solid var(--line);padding:.8rem;margin-top:.7rem;background:#f0f5f8}#experiment select{font:inherit;padding:.4rem}button[aria-pressed=true]{background:#174d73;color:white}#experiment output{display:block;font-weight:bold;margin:.5rem 0}#experiment input{max-width:10rem}.grid-cells td,.grid-cells th{text-align:center}.grid-cells td{min-width:2rem}.grid-cells caption{margin:.5rem 0}.worksheet-lines li:after{height:8mm}@media print{#experiment{display:none!important}.grid-cells td{height:7mm}.sheet-list li:after{height:7mm}}.trace-route{display:grid;gap:.4rem;background:#eff5f8;padding:.8rem;border-left:4px solid var(--accent)}.trace-route b{color:var(--accent)}.grid-cells .diff{font-weight:bold;color:#8d410e}.bench input{max-width:6rem!important}#experiment fieldset{min-width:0;margin:1rem 0;padding:1rem;border:1px solid var(--line)}#experiment legend{font-weight:bold}#experiment table{table-layout:fixed}#experiment td,#experiment th{overflow-wrap:anywhere}.small-note{font-size:.91rem}.sheet-list li:after{height:7mm}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.8rem}.plans figure{margin:0;min-width:0}.plans figcaption{font-weight:700}.plans svg{width:100%;height:auto;background:#fafcfc;border:1px solid #aabbba}.plans .part{fill:#dae4e3;stroke:#273f43;stroke-width:2}.plans .center{stroke:#50656a;stroke-dasharray:7 3 2 3;stroke-width:1.5}.plans .extension{stroke:#65777a;stroke-width:1.2}.plans .dim{stroke:#213e44;stroke-width:1.5}.plans text{fill:#13353c;font-size:16px;font-family:system-ui,sans-serif;text-anchor:middle}.plans .code{font-size:15px;font-weight:700}.target.selected text{fill:#9c3504}.target.selected .feature{stroke:#ad4c19;stroke-width:4}.plans .feature{stroke:#286458;stroke-width:2}.parts-controls{display:flex;flex-wrap:wrap;gap:.4rem}.parts-controls button[aria-pressed=true]{background:var(--accent);color:#fff}.measure{border-left:3px solid var(--accent);padding:.3rem .8rem;margin:.7rem 0}.measure .controls label{max-width:10rem;margin:.15rem 0}.measure select,.measure input{max-width:100%;font:inherit}.slide aside{background:white;border:1px solid #b4c4c8;padding:.45rem .65rem}.prompt{margin-top:.45rem}.diagram-note{font-size:.9rem}.sheet-list li:after{height:6mm}@media print{.plans{grid-template-columns:1fr 1fr;gap:3mm}.plans svg{max-height:45mm}.plans figcaption{font-size:9pt}.diagram-note{font-size:8pt}.sheet-list li:after{height:6mm}}#experiment .target{cursor:pointer}#experiment .target:hover text{text-decoration:underline}@media print{#worksheet{font-size:10.5pt;line-height:1.38}#worksheet td,#worksheet th{height:7mm}#worksheet .sheet-list li{margin:2mm 0}#worksheet .sheet-list li:after{height:16mm;border-bottom:1px solid #819293;background:linear-gradient(to bottom,transparent 48%,#c1cbcd 49%,transparent 51%)}}.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.5rem}.station{border:1px solid #acc6c0;padding:.6rem;background:#f5faf8}.station b{display:block;color:#185b54}.station label{margin:.35rem 0}.station select,select{max-width:100%;font:inherit}.trace{display:block;margin:.5rem 0;font-weight:600}.compact th,.compact td{font-size:.9rem;padding:.25rem .35rem}.compact{table-layout:fixed}.compact th:first-child{width:32%}.small{font-size:.92rem}@media print{.compact th,.compact td{font-size:9.5pt}.stations{grid-template-columns:1fr 1fr}.station{padding:1mm 2mm}.sheet-list li:after{height:13mm}#worksheet td,#worksheet th{height:6mm}}</style></head>
+
+
+
+
+
+<body><main><header><a href="index.html">반도체설비보전 홈</a>　<a href="wafer-flow.html">1~3차시 웨이퍼 공정</a><p class="course">반도체설비보전 · 기존 4~6차시 · 학기 4~6주</p><h1>진공·가스·전기·공압 설비의 점검 항목 읽기</h1><p>가상 장비의 계통도와 한 운전 단계에서 남긴 계기 기록을 읽으세요. 관찰한 징후와 원인을 구별해 다음 담당에게 필요한 자료를 요청합니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#experiment">계기 기록 판독</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header><section id="slides"><h2>설명 슬라이드</h2>
+<article class="slide"><h3>4차시 · 같은 장비 안의 네 계통</h3><p>가상 이송 장비에는 챔버의 기체를 배출하는 진공 계통, 모의 질소 흐름을 정해진 양으로 공급하는 가스 계통, 센서에 전력을 보내는 전기 계통, 압축 공기를 실린더에 전달하는 공압 계통이 있습니다.</p><aside>기체를 다루는 장치라도 배기·공급·구동 중 맡은 기능이 다릅니다.</aside><p class="prompt"><b>짝에게 묻기</b>　압축 공기로 미는 실린더와 챔버의 기체를 빼는 펌프를 구별하는 단서는 무엇인가요?</p></article>
+<article class="slide"><h3>4차시 · 그림에서 계기까지 따라가기</h3><p>도식 A에서 챔버→배기 펌프 방향을 따라가면 챔버 압력을 읽는 기록 P를 찾습니다. 전원→센서 분기는 공급 전압 E와 이어집니다. 읽기 전 관찰 대상과 계기 문자를 짝지으세요.</p><aside>부품 → 기능 → 관찰량 순으로 말해 보세요.</aside><p class="prompt"><b>짝에게 묻기</b>　F는 가스를 어디로 공급하는지 보고, C는 공기가 무엇을 움직이는지 확인하세요.</p></article>
+<article class="slide"><h3>5차시 · 시각과 단위가 붙은 값 읽기</h3><p>서로 다른 계기의 숫자는 바로 비교할 수 없습니다. 같은 계기에서 정상 예와 같은 운전 단계의 관찰값을 비교하세요. P는 챔버 절대압력 Pa이고 C는 공급 공기의 게이지압력 kPa입니다.</p><aside>기록 예　09:00의 C = 500 kPa. 모형 참고 범위는 480~520 kPa.</aside><p class="prompt"><b>짝에게 묻기</b>　500이라는 숫자만 메모하면 어떤 정보를 잃나요?</p></article>
+<article class="slide"><h3>5차시 · 지나간 변화와 마지막 변화</h3><p>가운데에서 범위를 벗어났다가 돌아온 기록은 마지막 값만 보면 놓칩니다. 시작·중간·마지막 시각을 모두 살피고 어느 시점에서 참고 범위를 벗어났는지 기록하세요.</p><aside>기록 틀　계기 / 시각·값·단위 / 같은 운전 단계의 참고 범위 / 관찰한 차이</aside><p class="prompt"><b>짝에게 묻기</b>　각각 다른 시각에 어긋난 두 계기가 같은 원인을 가리킨다고 말할 수 있나요?</p></article>
+<article class="slide"><h3>6차시 · 징후와 가능한 설명 나누기</h3><p>“계기 P의 마지막 표시가 높다”는 관찰입니다. 실제 챔버 조건의 변화와 기록 계통의 표시 차이는 모두 가능한 설명입니다. 이 표에는 원인을 확정하는 독립 자료가 없습니다.</p><aside>다음에 요청할 자료 예　같은 시각의 독립 압력 기록, 운전 단계 이력, 계기 점검 이력.</aside><p class="prompt"><b>짝에게 묻기</b>　가능한 설명 둘 중 하나를 가르는 자료를 고르고, 어떤 결과면 판단을 바꿀지 말해 보세요.</p></article>
+<article class="slide"><h3>6차시 · 다음 담당에게 읽은 근거 건네기</h3><p>설비 이름보다 기능에서 시작하세요. 어떤 시각의 어느 값이 기준과 달랐는지, 비교한 다른 계기는 어땠는지 나눠 적습니다. 범위 안의 기록도 비교 근거가 됩니다.</p><aside>인계 메모　[대상·기능]에서 [시각·단위·값]을 보았다. [추가 자료]를 보고 [판단]을 확인하겠다.</aside><p class="prompt"><b>짝에게 묻기</b>　공압 표시가 돌아온 뒤에도 남겨야 할 기록은 어느 행·시각인가요?</p></article>
+<div class="controls"><button type="button" id="previous">이전 장</button><span id="position" aria-live="polite"></span><button type="button" id="next">다음 장</button></div></section>
+<section id="experiment"><h2>계기 기록 판독</h2><h3>1 · 네 계통의 기능 연결</h3><p>각 흐름에서 담당 계통을 고르세요. 화살표는 이 수업용 모형의 배기·공급·전력 전달 방향입니다.</p>
+<div class="stations"><div class="station"><b>A　챔버 → 배기 펌프</b>P · 챔버 절대압력<label>계통 <select id="stationA"><option value="">선택</option><option>진공</option><option>가스</option><option>전기</option><option>공압</option></select></label></div><div class="station"><b>B　모의 질소 공급 → 유량계 → 챔버</b>F · 공급 유량<label>계통 <select id="stationB"><option value="">선택</option><option>진공</option><option>가스</option><option>전기</option><option>공압</option></select></label></div><div class="station"><b>C　직류 전원 → 센서 단자</b>E · 센서 공급 전압<label>계통 <select id="stationC"><option value="">선택</option><option>진공</option><option>가스</option><option>전기</option><option>공압</option></select></label></div><div class="station"><b>D　압축 공기 공급 → 실린더</b>C · 구동부 공급 압력<label>계통 <select id="stationD"><option value="">선택</option><option>진공</option><option>가스</option><option>전기</option><option>공압</option></select></label></div></div>
+<button type="button" id="classify">계통 분류 기록</button><output class="trace" id="classified" aria-live="polite"></output><h3>2 · 시각별 기록 비교</h3>
+<table class="compact"><caption>가상 기록 S1 · 같은 운전 단계, 세 시각. 각 행의 단위는 참고 범위와 같습니다.</caption><thead><tr><th>계기</th><th>참고 범위</th><th>09:00</th><th>09:05</th><th>09:10</th></tr></thead><tbody><tr><th>P · 절대압력</th><td>8~12 Pa</td><td>10</td><td>11</td><td>23</td></tr><tr><th>F · 유량</th><td>2.0~2.4 L/min</td><td>2.2</td><td>2.1</td><td>2.2</td></tr><tr><th>E · 전압</th><td>23.5~24.5 V</td><td>24.0</td><td>23.9</td><td>24.0</td></tr><tr><th>C · 게이지압력</th><td>480~520 kPa</td><td>500</td><td>470</td><td>495</td></tr></tbody></table>
+<p>관찰할 계기와 시각을 고르고 기록을 남기세요. 네 계기를 각각 한 번 이상 읽고, 같은 계기에서는 다른 시각의 값도 한 번 이상 비교하세요.</p><div class="controls"><label>계기 <select id="meter"><option value="">선택</option><option>P</option><option>F</option><option>E</option><option>C</option></select></label><label>시각 <select id="clock"><option value="">선택</option><option>09:00</option><option>09:05</option><option>09:10</option></select></label><button type="button" id="capture">계기 관찰 기록</button></div><output class="trace" id="observation" aria-live="polite"></output><ul id="readings"></ul></section>
+<section id="worksheet"><p class="course">반도체설비보전 · 4~6차시</p><h2>설비별 점검 근거표</h2><p class="paper">반 ______ 번호 ______ 이름 __________</p><p>가상 이송 장비 S1. 화살표를 따라 각 모형의 계통을 쓰세요.</p>
+<div class="stations"><div class="station"><b>A　챔버 → 배기 펌프</b>P · 챔버 절대압력　계통 ______</div><div class="station"><b>B　모의 질소 공급 → 유량계 → 챔버</b>F · 공급 유량　계통 ______</div><div class="station"><b>C　직류 전원 → 센서 단자</b>E · 센서 공급 전압　계통 ______</div><div class="station"><b>D　압축 공기 공급 → 실린더</b>C · 구동부 공급 압력　계통 ______</div></div>
+<table class="compact"><caption>가상 기록 S1 · 같은 운전 단계, 세 시각. 각 행의 단위는 참고 범위와 같습니다.</caption><thead><tr><th>계기</th><th>참고 범위</th><th>09:00</th><th>09:05</th><th>09:10</th></tr></thead><tbody><tr><th>P · 절대압력</th><td>8~12 Pa</td><td>10</td><td>11</td><td>23</td></tr><tr><th>F · 유량</th><td>2.0~2.4 L/min</td><td>2.2</td><td>2.1</td><td>2.2</td></tr><tr><th>E · 전압</th><td>23.5~24.5 V</td><td>24.0</td><td>23.9</td><td>24.0</td></tr><tr><th>C · 게이지압력</th><td>480~520 kPa</td><td>500</td><td>470</td><td>495</td></tr></tbody></table>
+<p>범위에서 벗어난 시각 두 곳에 ○, 다시 범위로 돌아온 값에 △를 표시하세요. 참고 범위는 이 모형의 같은 운전 단계에만 해당합니다.</p><ol class="sheet-list">
+<li><b>계통의 기능과 관찰량</b>　진공·가스·전기·공압의 기능과 읽은 계기 문자를 각각 짝지으세요.</li>
+<li><b>시각·단위가 있는 관찰</b>　P와 C에서 참고 범위와 달랐던 시각·값·단위를 쓰고 변화 과정을 비교하세요. F 또는 E의 기록도 비교 근거로 덧붙이세요.</li>
+<li><b>가능한 설명과 추가 자료</b>　한 징후에 가능한 설명 둘을 제시하세요. 두 설명을 구별할 추가 자료와 그 자료를 보면 무엇을 확인할 수 있는지 적으세요.</li>
+</ol><button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제</h2><p>가상 화면에서 기록한 분류와 시각별 계기값에, 관찰 근거와 추가 확인 요청을 덧붙여 파일로 내려받으세요.</p><form id="answer-form" data-tool="semicheck" data-task="반도체설비보전 4~6차시 · 설비별 점검 근거표"><div class="student"><label>반<input required name="cls" maxlength="40"></label><label>번호<input required name="num" maxlength="40"></label><label>이름<input required name="student" maxlength="40"></label></div>
+<label for="function">계통의 기능과 관찰량<small>진공·가스·전기·공압의 기능과 읽은 계기 문자를 각각 짝지으세요.</small></label><textarea id="function" name="function" data-label="계통의 기능과 관찰량" maxlength="240" required></textarea>
+<label for="reading">시각·단위가 있는 관찰<small>P와 C에서 참고 범위와 달랐던 시각·값·단위를 쓰고 변화 과정을 비교하세요. F 또는 E의 기록도 비교 근거로 덧붙이세요.</small></label><textarea id="reading" name="reading" data-label="시각·단위가 있는 관찰" maxlength="240" required></textarea>
+<label for="follow">가능한 설명과 추가 자료<small>한 징후에 가능한 설명 둘을 제시하세요. 두 설명을 구별할 추가 자료와 그 자료를 보면 무엇을 확인할 수 있는지 적으세요.</small></label><textarea id="follow" name="follow" data-label="가능한 설명과 추가 자료" maxlength="240" required></textarea>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>설비별 점검 근거표 · 작성본</h2><p></p><dl></dl></section></main><script>
+
+
+
+
+
+const slides=Array.from(document.querySelectorAll('.slide'));
+let current=0;
+function show(index){
+  current=index;
+  slides.forEach((slide,i)=>slide.hidden=i!==current);
+  document.getElementById('previous').disabled=current===0;
+  document.getElementById('next').disabled=current===slides.length-1;
+  document.getElementById('position').textContent=(current+1)+' / '+slides.length;
+}
+document.getElementById('previous').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+show(0);
+
+
+
+const el=id=>document.getElementById(id);
+const readings={P:['Pa','10','11','23'],F:['L/min','2.2','2.1','2.2'],E:['V','24.0','23.9','24.0'],C:['kPa','500','470','495']};
+const times=['09:00','09:05','09:10'],letters=['A','B','C','D'];
+const observed=new Map();let classification='';
+for(const letter of letters)el('station'+letter).onchange=()=>{classification='';el('classified').textContent='바꾼 분류를 다시 기록하세요.'};
+el('classify').onclick=()=>{
+  const missing=letters.find(letter=>!el('station'+letter).value);
+  if(missing){el('classified').textContent='네 계통을 모두 선택하세요.';el('station'+missing).focus();return}
+  classification=letters.map(letter=>letter+' '+el('station'+letter).value).join(' / ');el('classified').textContent=classification;
+};
+el('capture').onclick=()=>{
+  const key=el('meter').value,time=el('clock').value;
+  if(!key||!time){el('observation').textContent='계기와 시각을 선택하세요.';return}
+  const row=readings[key],index=times.indexOf(time)+1;
+  const text=key+' '+time+' '+row[index]+' '+row[0];
+  observed.set(key+'_'+time,{key,text});el('observation').textContent=text;
+  const list=el('readings');list.replaceChildren();for(const {text} of observed.values()){const li=document.createElement('li');li.textContent=text;list.append(li)}
+};
+function observationAnswers(){return [['계통 분류',classification],['시각별 관찰 기록',Array.from(observed.values(),v=>v.text).join(' / ')]]}
+function ready(){const meters=new Set(Array.from(observed.values(),x=>x.key));const msg=!classification?'네 계통의 분류':meters.size<4||observed.size<5?'각 계기와 한 계기의 다른 시각 기록':'';
+  if(msg)status.textContent=msg+'을 먼저 남기세요.';return !msg;
+}
+
+const filled=document.getElementById('filled');
+document.getElementById('print').onclick=()=>{document.body.classList.remove('filled-mode');window.print()};
+document.getElementById('printFilled').onclick=()=>{
+  const form=document.getElementById('answer-form');
+  if(!form.reportValidity() || !ready())return;
+  filled.querySelector('p').textContent=['cls','num','student'].map(name=>form.elements.namedItem(name).value.trim()).join(' · ');
+  const list=filled.querySelector('dl');list.replaceChildren();
+  for(const [name,values] of observationAnswers()){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=values;list.append(dt,dd)}
+  for(const input of form.querySelectorAll('textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+    const label=document.createElement('dt'), answer=document.createElement('dd');
+    label.textContent=input.dataset.label;answer.textContent=input.value.trim();list.append(label,answer);
+  }
+  document.body.classList.add('filled-mode');window.print();
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('filled-mode'));
+const form=document.getElementById('answer-form');
+const status=document.getElementById('status');
+form.oninput=e=>{e.target.setCustomValidity('');status.textContent=''};
+let previousContent='', id='';
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const input of form.querySelectorAll('input,textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+  }
+  if(!ready())return;
+  const value=key=>form.elements.namedItem(key).value.trim();
+  const answer={type:'practice-answer-v1',tool:form.dataset.tool,cls:value('cls'),num:value('num'),name:value('student'),task:form.dataset.task,
+    answers:[...observationAnswers().map(row=>row.join(' · ')),...Array.from(form.querySelectorAll('textarea'),input=>input.dataset.label+' · '+input.value.trim())]};
+  const content=JSON.stringify(answer);
+  if(content!==previousContent){id=crypto.randomUUID();previousContent=content}
+  answer.id=id;
+  const href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=href;link.download=[answer.tool,answer.cls,answer.num,answer.name].join('_').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),2000);
+  status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+};
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
