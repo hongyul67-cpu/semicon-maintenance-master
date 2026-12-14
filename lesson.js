@@ -317,4 +317,13 @@ const LESSON = [
  anso:['40점 이상','50점 이상','60점 이상','70점 이상'], ansa:2,
  anse:'<b>60점 이상</b>입니다. 60문항을 60분 안에 풉니다.'}
 ];
+LESSON.forEach(function(slide, i){
+  var week = i < 3 ? 1 : i < 5 ? 4 : i < 11 ? 3 : i < 17 ? 5 : 6;
+  slide.u = i < 11 ? '공정과 공정 장비' : i < 17 ? '보전과 설비 점검' : '제어와 종합 점검';
+  slide.materialId = 'semiconductor-theory-' + (i + 1);
+  slide.materials = [
+    {label:week <= 3 ? '웨이퍼 단면 판독 모듈' : '설비 상태 기록 모듈',url:(week <= 3 ? 'wafer-flow' : 'equipment-check') + '.html?w=' + week + '#slides'},
+    {label:'필기·실기 전체 장 순서와 활동지',url:'slide-order.html'}
+  ];
+});
 if(typeof window!=='undefined')window.LESSON=LESSON;
