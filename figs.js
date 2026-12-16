@@ -127,7 +127,7 @@ var FIGS = (function () {
       return F.svg(480, 246, s);
     } },
 
-  cleanroom: { cards: ['클린룸 — 사람이 제일 더럽다'],
+  cleanroom: { cards: ['클린룸 — 작업자가 입자에 미치는 영향'],
     cap: '클린룸 — 천장 필터에서 바닥으로 공기를 곧게 내리고(수직층류), 실내를 바깥보다 높은 압력(양압)으로 유지한다',
     draw: function () {
       var s = '';
@@ -235,7 +235,7 @@ var FIGS = (function () {
     } },
 
   etchprof: { cards: ['③ 식각 — 필요 없는 곳을 깎는다', '습식 식각과 안전'],
-    cap: '식각 단면 — 습식은 옆으로도 파여(등방성) 마스크 밑이 파먹히고(언더컷), 건식은 아래로만 곧게 판다(이방성)',
+    cap: '식각 단면 — 등방성 습식의 예는 옆으로도 파여(등방성) 마스크 밑이 파먹히고(언더컷), 이방성 건식의 예는 아래로 더 빠르게 판다(이방성)',
     draw: function () {
       var s = divider(240, 16, 226);
       function base(x0) {
@@ -255,7 +255,7 @@ var FIGS = (function () {
       s += rect(260, 80, 75, 10, PR, { c: C.purple, w: 1 }) + rect(375, 80, 75, 10, PR, { c: C.purple, w: 1 });
       for (var k = 0; k < 3; k++) s += arrow(343 + k * 12, 44, 343 + k * 12, 72, { c: C.orange, w: 1.6, head: 8 });
       s += callout(300, 84, 300, 56, '마스크(PR)', { c: C.purple, tc: C.purple, a: 'm' });
-      s += t(355, 192, '아래로만 곧게 판다', { a: 'm', size: 15 }) + t(355, 214, '현재 주류', { a: 'm', size: 13, c: C.sub });
+      s += t(355, 192, '아래로 더 빠르게 판다', { a: 'm', size: 15 }) + t(355, 214, '현재 주류', { a: 'm', size: 13, c: C.sub });
       s += t(462, 115, '막', { a: 'm', size: 14, c: C.green, b: 1 }) + t(462, 153, 'Si', { a: 'm', size: 13, c: C.sub });
       return F.svg(480, 236, s);
     } },
@@ -778,7 +778,7 @@ var FIGS = (function () {
     } },
 
   pumprange: { cards: ['진공 펌프 4형제'],
-    cap: '진공 펌프의 담당 구간 — 한 대로 대기압에서 고진공까지 못 간다. 터보분자 펌프는 대기압에서 못 돌려 앞에 백킹 펌프가 필수',
+    cap: '진공 펌프의 담당 구간 — 한 대로 대기압에서 고진공까지 못 간다. 터보분자 펌프의 배기 쪽에는 보조 펌프가 필요하다',
     draw: function () {
       var s = '', X0 = 118, CW = 72, cols = ['대기압', '저', '중', '고', '초고'];
       for (var i = 0; i < 5; i++) {
@@ -1621,7 +1621,7 @@ var FIGS = (function () {
       s += t(124, 238, 'C급 → 물 금지, CO₂ · 분말', { a: 'm', b: 1, size: 13, c: C.red });
       s += box(256, 38, 208, 176, { fill: C.orangeL, c: C.orange });
       s += t(360, 22, '밀폐공간 (챔버 내부 · 피트)', { a: 'm', b: 1, size: 14 });
-      s += F.num(278, 70, 1, { c: C.orange, r: 11, size: 13 }) + t(296, 70, '산소농도 18% 이상', { size: 14, b: 1, halo: false });
+      s += F.num(278, 70, 1, { c: C.orange, r: 11, size: 13 }) + t(296, 70, '산소·유해가스 확인', { size: 14, b: 1, halo: false });
       s += F.num(278, 120, 2, { c: C.orange, r: 11, size: 13 }) + t(296, 120, '감시인 배치', { size: 14, b: 1, halo: false });
       s += F.num(278, 170, 3, { c: C.orange, r: 11, size: 13 }) + t(296, 170, '환기', { size: 14, b: 1, halo: false });
       s += t(360, 238, '들어가기 전에 확인', { a: 'm', size: 13, c: C.sub });
