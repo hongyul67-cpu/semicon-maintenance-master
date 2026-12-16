@@ -84,9 +84,16 @@
     const d = W.demo[w];
     demo.innerHTML = '';
     if (d) {
-      const h = document.createElement('h3'); h.textContent = d.h;
+      const h = document.createElement('h3'); h.textContent = (w>=5 ? '응용 · ' : '') + d.h;
       const p = document.createElement('p'); p.textContent = d.p;
       const body = document.createElement('div'); body.innerHTML = d.html;
+      if(w===6) {
+        const table = document.createElement('div');
+        table.innerHTML = W.demo[5].html;
+        const values = table.querySelector('.hd-ref table');
+        values.createCaption().textContent='S2 가상 기록 · 5주와 같은 자료';
+        body.querySelector('.hd-ref').append(values);
+      }
       body.querySelectorAll('table').forEach(t => { const wrap = document.createElement('div'); wrap.className = 'hd-tbl'; t.before(wrap); wrap.append(t); });
       demo.append(h, p, body);
     }
@@ -112,29 +119,172 @@
     if(pane) url.searchParams.set('activity',pane);
     url.hash='slides'; return url.href;
   }
+  // 설명 장과 학생 활동지가 같은 단면 또는 S1 표 및 같은 복습 질문을 사용한다.
+  const reviewItems = [
+  [
+    "앞뒤 단면에서 층 수가 같다면 아무 공정도 일어나지 않았다고 말할 수 있을까요?",
+    "아닙니다. 예를 들어 양성 감광액을 노광하면 층 수는 같아도 빛을 받은 부분이 현상액에 더 잘 녹습니다. 범례에서 빛 받은 감광액과 받지 않은 감광액을 구분합니다."
+  ],
+  [
+    "식각과 애싱은 둘 다 덜어 내는 공정입니다. 무엇을 덜어 내는지로 어떻게 구별할까요?",
+    "이 예에서 식각은 드러난 산화막을, 애싱은 보호를 마친 감광액을 제거합니다. B에서 산화막이 사라지고 실리콘만 남는 변화는 식각입니다."
+  ],
+  [
+    "세정을 맨 앞에 두는 까닭은 무엇일까요? 표면에 먼지가 남으면 다음 층이 어떻게 될지 생각해 보세요.",
+    "표면에 먼지가 남으면 막이 고르게 형성되지 않을 수 있어 먼저 이물질을 없앱니다. 그림처럼 이어진 산화막을 만들기 위한 준비입니다."
+  ],
+  [
+    "노광을 건너뛰고 현상하면 A와 B의 감광액은 어떻게 될까요?",
+    "이 그림의 양성 감광액은 빛을 받아야 현상액에 잘 녹습니다. 노광하지 않으면 A와 B 모두 감광액이 남아 B의 산화막이 드러나지 않습니다."
+  ],
+  [
+    "장면에서 두께는 같고 색만 바뀌었다면 어떤 종류의 변화로 분류하나요?",
+    "이 모형은 색으로 재료의 상태를 표시합니다. 빛을 받은 감광액처럼 층을 더하거나 덜어 내지 않고 성질이 바뀐 경우입니다. 실제 시료의 색만 보고 단정할 수는 없습니다."
+  ],
+  [
+    "짝의 순서도에서 어느 단계 뒤부터 단면이 예시와 달라지나요?",
+    "④ 자리에서 노광 대신 식각이 먼저 나옵니다. B도 아직 감광액으로 덮여 있어 산화막은 그대로이고 감광액도 빛을 받지 않았습니다. ④~⑥은 노광 → 현상 → 식각 순으로 고칩니다."
+  ],
+  [
+    "압축 공기로 미는 실린더와 챔버의 기체를 빼는 펌프를 구별하는 단서는 무엇인가요?",
+    "C가 있는 선은 압축 공기를 실린더로 보내 움직임을 만듭니다. P가 있는 선은 챔버에서 배기 펌프 쪽으로 기체를 뺍니다. 화살표의 방향과 도착점을 봅니다."
+  ],
+  [
+    "F는 가스를 어디로 공급하는지 보고, C는 공기가 무엇을 움직이는지 확인하세요.",
+    "F가 있는 선은 질소를 챔버로 보냅니다. C가 있는 선의 압축 공기는 문을 움직이는 실린더로 갑니다. F는 유량, C는 공급 압력을 읽는 계기입니다."
+  ],
+  [
+    "500이라는 숫자만 메모하면 어떤 정보를 잃나요?",
+    "어느 계기의 무슨 양을 언제 어떤 단위로 읽었는지 알 수 없습니다. S1의 C, 09:00, 공급 공기 게이지압력 500 kPa로 적어야 480~520 kPa와 비교할 수 있습니다."
+  ],
+  [
+    "각각 다른 시각에 어긋난 두 계기가 같은 원인을 가리킨다고 말할 수 있나요?",
+    "단정할 수 없습니다. S1의 C는 09:05에 470 kPa로 낮아졌다가 09:10에 495 kPa로 돌아왔지만 P는 09:10에 23 Pa로 상한 12 Pa를 넘었습니다. 시점도 관찰량도 다릅니다."
+  ],
+  [
+    "가능한 설명 둘 중 하나를 가르는 자료를 고르고, 어떤 결과면 판단을 바꿀지 말해 보세요.",
+    "S1의 09:10 P 표시 23 Pa를 같은 시각과 위치의 독립 압력 기록과 대조합니다. 그 기록도 높으면 실제 압력 상승을, 8~12 Pa라면 표시 차이를 먼저 검토합니다. 부품 고장까지 확정할 수는 없습니다."
+  ],
+  [
+    "공압 표시가 돌아온 뒤에도 남겨야 할 기록은 어느 행·시각인가요?",
+    "S1의 C 행에서 09:05에 470 kPa로 하한 480 kPa보다 10 kPa 낮았고 09:10에 495 kPa로 돌아왔습니다. 마지막 값만 남기면 중간의 이탈이 사라집니다."
+  ]
+];
+  function addReview(stage, week, index, prompt) {
+    const pair = reviewItems[index+(m===2 ? 6 : 0)];
+    prompt.hidden = true;
+    stage.querySelectorAll('.semi-review-box,.semi-evidence').forEach(n => n.remove());
+    const evidence = document.createElement('div');
+    evidence.className = 'semi-evidence';
+    if(week<=4) {
+      const data = document.createElement('div');
+      const sample = week===3 && index===4 ? 1 : week;
+      data.innerHTML = W.demo[sample].html;
+      evidence.append(data.querySelector('.hd-ref'));
+    } else {
+      evidence.append(document.querySelector('#worksheet table').cloneNode(true));
+    }
+    const help = document.createElement('p');
+    help.className = 'semi-zoom';
+    help.textContent = '그림이나 표가 넓으면 좌우로 밀어 보세요.';
+    evidence.prepend(help);
+    stage.append(evidence);
+    const area = document.createElement('div');
+    area.className = 'semi-review-box';
+    const question = document.createElement('p');
+    question.className = 'prompt';
+    question.textContent = pair[0];
+    const reason = document.createElement('p');
+    reason.className = 'semi-review-reason';
+    reason.textContent = pair[1];
+    const controls = document.createElement('div');
+    controls.append(question);
+    function toggle(host, target, name, after, id) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      target.id = 'semi-review-' + index + '-' + id;
+      button.setAttribute('aria-controls', target.id);
+      const show = open => {
+        target.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+        button.textContent = open ? after : name;
+      };
+      show(false);
+      button.addEventListener('click', () => {
+        show(target.hidden);
+        if (target.hidden && id === 'q') hideReason(false);
+      });
+      host.append(button, target);
+      return show;
+    }
+    const hideReason = toggle(controls, reason, '근거 보기', '근거 닫기', 'why');
+    toggle(area, controls, '같이 복습하자', '복습 닫기', 'q');
+    stage.append(area);
+  }
+  const reviewStyle = document.createElement('style');
+  reviewStyle.textContent = '.semi-review-box{margin:.8rem 0;overflow-wrap:anywhere}.semi-review-box [hidden]{display:none!important}.semi-review-box button{font:inherit;font-weight:700;background:#126760;color:#fff;border:0;border-radius:.45rem;min-height:44px;padding:.5rem .85rem}.semi-review-box .prompt{font-weight:700}.semi-review-reason{border-left:4px solid #126760;padding:.5rem .8rem;background:#eef7f4;color:#183432}@media print{.semi-review-box{display:none}}';
+  reviewStyle.textContent += `
+    body.slide-activity-page #slide-activity-record .hd-two{display:grid;gap:.6em;align-items:start}
+    body.slide-activity-page #slide-activity-record .hd-two>*{min-width:0}
+    body.slide-activity-page #slide-activity-record table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}
+    @media screen and (max-width:820px){
+      body.slide-activity-page #slide-activity-record{padding:.3rem}
+      body.slide-activity-page #slide-activity-record section{min-width:0;padding:.6rem;overflow-wrap:anywhere}
+      body.slide-activity-page #slide-activity-record .hd-two{grid-template-columns:minmax(0,1fr)!important}
+      body.slide-activity-page #slide-activity-record .wk-wide{max-width:100%;overflow-x:auto}
+      body.slide-activity-page #slide-activity-record th,body.slide-activity-page #slide-activity-record td{padding:.2em;word-break:normal}
+      body.slide-activity-page #slide-activity-record figure{max-width:100%;overflow-x:auto}
+    }
+    @media print{
+      body.slide-activity-page #slide-activity-record{padding:0;margin:0;font:10pt/1.3 "Malgun Gothic",sans-serif}
+      body.slide-activity-page #slide-activity-record h1{font-size:15pt;margin:0 0 2mm}
+      body.slide-activity-page #slide-activity-record section{padding:2mm;margin:2mm 0;border-radius:1mm}
+      body.slide-activity-page #slide-activity-record p{margin:1.5mm 0}
+      body.slide-activity-page #slide-activity-record th,body.slide-activity-page #slide-activity-record td{padding:.8mm 1.2mm}
+      body.slide-activity-page #slide-activity-record .wk-swipe{display:none}
+    }`;
+
+  reviewStyle.textContent += `
+    #slides #ask[hidden],#slides .prompt[hidden]{display:none!important}
+    .semi-evidence{margin:1rem 0;max-width:100%;color:#132c3f;background:#fff;border:1px solid #bccedb;border-radius:.5rem;padding:.6rem;overflow:auto}
+    .semi-evidence .hd-cap,.semi-evidence caption{font:600 1rem/1.5 system-ui;text-align:left;margin:0 0 .6rem}
+    .semi-evidence .hd-ref{display:block!important;padding:0;margin:0;border:0;color:inherit}
+    .semi-evidence figure{width:auto!important;max-width:100%!important;margin:0 auto!important}
+    .semi-evidence svg{display:block;width:100%;min-width:480px;max-width:740px;height:auto;margin:0 auto}
+    .semi-evidence table{border-collapse:collapse;width:100%;min-width:400px;font-size:1rem}
+    .semi-evidence :is(th,td){border:1px solid #879dad;color:#132c3f;background:#fff;padding:.3em;text-align:center}
+    .semi-evidence th{background:#eaf3fb}
+    .semi-zoom{display:none}
+    @media screen and (max-width:640px){.semi-zoom{display:block;color:#385674;font:.9rem/1.4 system-ui;margin:0 0 .4rem}.semi-evidence{padding:.4rem}}
+    @media print{.semi-evidence{overflow:visible;margin:0;padding:2mm}.semi-evidence svg,.semi-evidence table{min-width:0;max-height:88mm}.semi-evidence :is(td,th,caption,.hd-cap){font-size:10pt}}
+  `;
+  document.head.append(reviewStyle);
   let displayed = -1;
   function activity(i){
-    if(!window.SlideActivity || displayed===i || !box.isConnected) return;
+    if(displayed===i || !box.isConnected) return;
     const visible=arts.length?arts[i]:box.querySelector('.slide');
     const ask=visible.querySelector('.prompt,#ask,#prompt') || visible.querySelector(':scope > p:last-of-type');
     if(!ask) return;
     displayed=i;
-    const prev=box.querySelector('.slide-activity-nav');if(prev) prev.remove();
-    const nodes=[...visible.querySelectorAll(':scope > p:not(#count),:scope > aside,:scope > figure'),...demo.children];
     const week=weekOf(i);
+    addReview(visible,week,i,ask);
+    if(!window.SlideActivity) return;
+    const prev=box.querySelector('.slide-activity-nav');if(prev) prev.remove();
+    const nodes=[visible.querySelector('.semi-evidence')];
     window.SlideActivity.mount({
       key:'semiconductor/'+file+'/'+(i+1), title:visible.querySelector('h3').textContent, current:true,
       url:address(i),source:nodes,
-      questions:[ask.textContent,'짝과 대조한 단면·그림·기록에서 같은 위치, 기호 또는 값을 한 가지 적고 그 근거를 설명하세요.'],
+      questions:[visible.querySelector(".semi-review-box .prompt").textContent,'짝과 대조한 단면·그림·기록에서 같은 위치, 기호 또는 값을 한 가지 적고 그 근거를 설명하세요.'],
       items:[{label:'필기·실기 전체 장 순서',url:overall},
+             {label:'응용 · '+week+'주 유인물',url:HB+'w'+pad(week)+'.html'},
              {label:week+'주 짝 응용 과제',url:HB+'class-w'+pad(week)+'.html#practice'},
-             {label:'해당 모듈 보충 유인물',url:HB+'m'+m+'-plus.html'}],
+             {label:'응용 · 해당 모듈 보충 유인물',url:HB+'m'+m+'-plus.html'}],
       anchor:visible,where:'afterend'
     });
   }
   const core=document.createElement('script');
   core.src=['','localhost','127.0.0.1'].includes(location.hostname)?'../links/slide-activity.js':'https://hongyul67-cpu.github.io/links/slide-activity.js';
-  core.onload=sync;document.head.append(core);
+  core.onload=()=>{displayed=-1;sync();};document.head.append(core);
   function sync() {
     const i = index();
     if (i < 0) return;
