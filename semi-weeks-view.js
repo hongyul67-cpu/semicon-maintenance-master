@@ -122,8 +122,8 @@
   // 설명 장과 학생 활동지가 같은 단면 또는 S1 표 및 같은 복습 질문을 사용한다.
   const reviewItems = [
   [
-    "앞뒤 단면에서 층 수가 같다면 아무 공정도 일어나지 않았다고 말할 수 있을까요?",
-    "아닙니다. 예를 들어 양성 감광액을 노광하면 층 수는 같아도 빛을 받은 부분이 현상액에 더 잘 녹습니다. 범례에서 빛 받은 감광액과 받지 않은 감광액을 구분합니다."
+    "B의 층 수는 어떻게 달라졌나요? 다른 예에서 앞뒤 단면에서 층 수가 같다면 아무 공정도 일어나지 않았다고 말할 수 있을까요?",
+    "그림의 B는 산화막과 실리콘 두 층에서 실리콘 한 층이 됩니다. 반면 층 수가 같아도 공정이 없었다고 볼 수는 없습니다. 예를 들어 노광하면 빛 받은 감광액의 성질이 바뀝니다."
   ],
   [
     "식각과 애싱은 둘 다 덜어 내는 공정입니다. 무엇을 덜어 내는지로 어떻게 구별할까요?",
@@ -138,8 +138,8 @@
     "이 그림의 양성 감광액은 빛을 받아야 현상액에 잘 녹습니다. 노광하지 않으면 A와 B 모두 감광액이 남아 B의 산화막이 드러나지 않습니다."
   ],
   [
-    "장면에서 두께는 같고 색만 바뀌었다면 어떤 종류의 변화로 분류하나요?",
-    "이 모형은 색으로 재료의 상태를 표시합니다. 빛을 받은 감광액처럼 층을 더하거나 덜어 내지 않고 성질이 바뀐 경우입니다. 실제 시료의 색만 보고 단정할 수는 없습니다."
+    "B의 층 수와 두께는 같고 맨 위층 무늬만 바뀌었습니다. 어떤 종류의 변화인가요?",
+    "B는 앞뒤 모두 세 층입니다. 맨 위의 점무늬 감광액이 노광 뒤 교차 무늬로 바뀌었습니다. 빛을 받아 감광액의 성질이 달라진 것으로, 층을 더하거나 덜어 낸 예가 아닙니다."
   ],
   [
     "짝의 순서도에서 어느 단계 뒤부터 단면이 예시와 달라지나요?",
@@ -180,7 +180,30 @@
       const data = document.createElement('div');
       const sample = week===3 && index===4 ? 1 : week;
       data.innerHTML = W.demo[sample].html;
-      evidence.append(data.querySelector('.hd-ref'));
+      const ref = data.querySelector('.hd-ref');
+      const svg = ref.querySelector('svg');
+      if(week===3 && index===4) {
+        // 노광 전후에는 식각 예와 달리 A와 B 모두 세 층이다.
+        ref.querySelector('.hd-cap').textContent='노광 전후의 단면 · 마스크로 A를 가리고 B에 빛을 비춘 경우';
+        svg.setAttribute('aria-label','앞뒤 세 층 중 B의 맨 위 감광액 무늬만 점에서 교차선으로 바뀐 단면');
+        const layer = (x, y, material) => {
+          const rect = svg.querySelector('rect[x="110"][y="54"]').cloneNode(true);
+          rect.setAttribute('x',x);
+          rect.setAttribute('y',y);
+          rect.setAttribute('fill','url(#'+material+')');
+          svg.append(rect);
+        };
+        layer(210,54,'pr');
+        layer(510,66,'ox');
+        layer(510,54,'prx');
+      }
+      // 원장과 시범이 같은 SVG를 사용해도 각자의 범례와 무늬를 참조한다.
+      svg.querySelectorAll('pattern[id]').forEach(p=>{
+        const old=p.id;
+        p.id='semi-'+index+'-'+old;
+        svg.querySelectorAll('[fill="url(#'+old+')"]').forEach(n=>n.setAttribute('fill','url(#'+p.id+')'));
+      });
+      evidence.append(ref);
     } else {
       evidence.append(document.querySelector('#worksheet table').cloneNode(true));
     }
