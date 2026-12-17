@@ -1312,37 +1312,37 @@ const CALC=[
      e:`<span class="eqb">OEE = 시간가동률 × 성능가동률 × 양품률<br>= ${t/100} × ${p/100} × ${q/100} = <span class="eqn">${v} %</span></span> 세 값을 <b>곱합니다</b> — 더하거나 평균 내면 안 됩니다.`};},
  ()=>{const d=[50,63,80,100][Math.floor(Math.random()*4)],p=[0.4,0.5,0.6][Math.floor(Math.random()*3)];
    const area=Math.PI*Math.pow(d/2,2); const f=Math.round(p*area); // MPa*mm^2 = N
-   return {q:`안지름 ${d}mm 공압 실린더에 ${p}MPa를 공급했다. 이론 <b>전진 출력</b>은 약 몇 N인가? (마찰과 배압을 무시하고 정수로 반올림)`,
-     a:f,unit:'N',tol:Math.max(3,Math.round(f*0.02)),
-     e:`<span class="eqb">F = P × A &nbsp;/&nbsp; A = π × ( <span class="frac"><span>${d}</span><span>2</span></span> )² ≈ ${Math.round(area)} mm²<br>F = ${p} N/mm² × ${Math.round(area)} mm² ≈ <span class="eqn">${f} N</span></span> 1 MPa = 1 N/mm² 로 두면 계산이 쉽습니다.`};},
+   return {q:`안지름 ${d}mm 공압 실린더에 ${p}MPa를 공급했다. 이론 <b>전진 출력</b>은 약 몇 N인가? (마찰과 배압 무시, 계산기의 π 사용. 마지막에만 반올림하여 정수로 입력)`,
+     a:f,unit:'N',
+     e:`<span class="eqb">F = P × A &nbsp;/&nbsp; A = π × ( <span class="frac"><span>${d}</span><span>2</span></span> )² ≈ ${Math.round(area)} mm²<br>F = ${p} × π × (${d}/2)² ≈ <span class="eqn">${f} N</span></span> 1 MPa = 1 N/mm²입니다. 위의 면적은 근삿값이므로 계산 중에는 반올림하지 않습니다.`};},
  ()=>{const r=[0.9,0.95,0.8][Math.floor(Math.random()*3)],n=[2,3][Math.floor(Math.random()*2)];
    const v=Math.round(Math.pow(r,n)*10000+1e-9)/10000;
-   return {q:`신뢰도 ${r}인 서로 독립인 부품 ${n}개가 <b>직렬</b>로 연결되어 있다. 전체 신뢰도는? (소수 넷째자리까지)`,
-     a:v,unit:'',tol:0.00005,
+   return {q:`신뢰도 ${r}인 서로 독립인 부품 ${n}개가 <b>직렬</b>로 연결되어 있다. 전체 신뢰도는? (소수 넷째 자리까지 반올림)`,
+     a:v,unit:'',
      e:`<span class="eqb">R = R₁ × R₂ × … = ${r}<sup>${n}</sup> = <span class="eqn">${v}</span></span> 직렬은 <b>곱</b>이라 부품이 늘수록 신뢰도가 떨어집니다.`};},
  ()=>{const r=[0.9,0.8,0.95][Math.floor(Math.random()*3)];
    const v=Math.round((1-Math.pow(1-r,2))*10000+1e-9)/10000;
-   return {q:`신뢰도 ${r}인 설비 2대가 서로 독립적으로 작동하며 하나만 가동되어도 되는 <b>병렬</b> 구성이다. 전체 신뢰도는? (소수 넷째자리까지)`,
-     a:v,unit:'',tol:0.00005,
+   return {q:`신뢰도 ${r}인 설비 2대가 서로 독립적으로 작동하며 하나만 가동되어도 되는 <b>병렬</b> 구성이다. 전체 신뢰도는? (소수 넷째 자리까지 반올림)`,
+     a:v,unit:'',
      e:`<span class="eqb">R = 1 − (1 − R₁)(1 − R₂) = 1 − (1 − ${r})² = <span class="eqn">${v}</span></span> 둘 다 실패할 확률만 빼면 되므로 예비기 한 대의 효과가 큽니다.`};},
  ()=>{const b=[200,250,500,400][Math.floor(Math.random()*4)];
    const v=Math.round(1/b*100000)/100000;
-   return {q:`고장률이 일정하고 MTBF가 ${b}시간인 설비의 <b>고장률(λ)</b>은 몇 회/시간인가? (소수 다섯째자리까지)`,
-     a:v,unit:'회/h',tol:0.000006,
+   return {q:`고장률이 일정하고 MTBF가 ${b}시간인 설비의 <b>고장률(λ)</b>은 몇 회/시간인가? (소수 다섯째 자리까지 반올림)`,
+     a:v,unit:'회/h',
      e:`<span class="eqb">λ = <span class="frac"><span>1</span><span>MTBF</span></span> = <span class="frac"><span>1</span><span>${b}</span></span> = <span class="eqn">${v} 회/시간</span></span>`};},
  ()=>{const V=[12,24,100,220][Math.floor(Math.random()*4)],R=[4,8,10,20][Math.floor(Math.random()*4)];
    return {q:`${V}V 전원에 ${R}Ω 저항을 연결했다. 흐르는 <b>전류</b>는 몇 A인가?`,
-     a:Math.round(V/R*100)/100,unit:'A',tol:0.005,
+     a:Math.round(V/R*100)/100,unit:'A',
      e:`<span class="eqb">I = <span class="frac"><span>V</span><span>R</span></span> = <span class="frac"><span>${V}</span><span>${R}</span></span> = <span class="eqn">${Math.round(V/R*100)/100} A</span></span>`};},
  ()=>{const a=[6,10,12,20][Math.floor(Math.random()*4)],b=[3,15,4,30][Math.floor(Math.random()*4)];
    const v=Math.round(a*b/(a+b)*100)/100;
    return {q:`${a}Ω과 ${b}Ω을 <b>병렬</b>로 연결했을 때 합성저항은 몇 Ω인가? (소수 둘째 자리까지 반올림)`,
-     a:v,unit:'Ω',tol:0.005,
+     a:v,unit:'Ω',
      e:`<span class="eqb">R = <span class="frac"><span>R₁ × R₂</span><span>R₁ + R₂</span></span> = <span class="frac"><span>${a} × ${b}</span><span>${a} + ${b}</span></span> = <span class="eqn">${v} Ω</span></span> 병렬 합성저항은 <b>항상 가장 작은 저항보다 작습니다</b>.`};},
  ()=>{const n=[6205,6208,6210,6212][Math.floor(Math.random()*4)];
    const v=(n%100)*5;
    return {q:`베어링 호칭번호 <b>${n}</b>의 <b>안지름</b>은 몇 mm인가?`,
-     a:v,unit:'mm',tol:0.4,
+     a:v,unit:'mm',
      e:`<span class="eqb">안지름 = 호칭번호 뒤 두 자리 × 5 = ${String(n).slice(-2)} × 5 = <span class="eqn">${v} mm</span></span> 04번부터 적용되고 00~03은 10·12·15·17mm로 예외입니다.`};},
 ];
 
@@ -1994,14 +1994,15 @@ function renderCalc(){
       <table>
         <tr><td>MTBF / MTTR</td><td>총 가동(수리)시간 ÷ 고장 횟수</td></tr>
         <tr><td>가용도</td><td>MTBF ÷ (MTBF+MTTR)</td></tr>
-        <tr><td>OEE</td><td>시간 × 성능 × 양품률</td></tr>
+        <tr><td>OEE</td><td>시간가동률 × 성능가동률 × 양품률 (각각 소수로 변환)</td></tr>
         <tr><td>고장률 λ</td><td>1 ÷ MTBF</td></tr>
-        <tr><td>신뢰도 직렬 / 병렬</td><td>R₁×R₂ &nbsp;/&nbsp; 1−(1−R₁)(1−R₂)</td></tr>
+        <tr><td>신뢰도 직렬 / 병렬</td><td>독립인 두 부품 기준 R₁×R₂ / 1−(1−R₁)(1−R₂) · 직렬 3개는 R₃도 곱함</td></tr>
         <tr><td>공압 출력</td><td>F = P × A (1MPa=1N/mm²)</td></tr>
         <tr><td>옴의 법칙 / 병렬저항</td><td>V=IR &nbsp;/&nbsp; 곱÷합</td></tr>
-        <tr><td>베어링 안지름</td><td>호칭 뒤 두 자리 × 5</td></tr>
+        <tr><td>베어링 안지름</td><td>이 문제의 04 이상 표준 안지름 번호 × 5 mm</td></tr>
       </table>
     </div>
+    <p class="muted">반올림 지시가 있으면 지정한 자리까지 계산한 값을 입력하세요. 마지막 0은 생략해도 됩니다.</p>
     <input class="numin" id="cin" type="number" step="any" inputmode="decimal" placeholder="${it.unit?'답 ('+it.unit+')':'답'}">
     <div id="expwrap"></div>`;
   foot(`<button class="btn ghost" id="qquit">그만두기</button><button class="btn" id="csub" style="flex:1">확인</button>`);
@@ -2016,8 +2017,8 @@ function submitCalc(){
   const v=parseFloat(el.value);
   if(isNaN(v)){window.FX&&FX.shake(el);return;}
   g.answered=true;
-  const tol=it.tol!=null?it.tol:0.000001;
-  const ok=Math.abs(v-it.a)<=tol;
+  // 발문에 명시한 자리에서 반올림한 답을 입력한다. 소수점 뒤의 0은 생략 가능하다.
+  const ok=v===it.a;
   if(ok){g.correct++;window.FX&&FX.ok(el);}
   else{g.wrong.push({n:g.i+1,q:it.q.replace(/<[^>]+>/g,''),a:it.a+it.unit,e:it.e});window.FX&&FX.no(el);}
   el.disabled=true;el.style.borderColor=ok?'var(--good)':'var(--bad)';
