@@ -1944,18 +1944,21 @@ function drawOrder(){
     const used=ord.picked.includes(s);
     const b=document.createElement('button');b.className='chip'+(used?' used':'');
     b.innerHTML=`${s.e} ${s.n}`;
-    b.onclick=()=>pickOrder(s,b);
+    b.disabled=used; b.onclick=()=>pickOrder(s,b);
     cw.appendChild(b);
   });
 }
 function pickOrder(s,btn){
+  if(btn.disabled || ord.picked.includes(s) || ord.picked.length>=STEPS.length) return;
   const want=STEPS[ord.picked.length];
   if(s===want){
     ord.picked.push(s);g.correct++;window.FX&&FX.ok(btn);drawOrder();
     $('expwrap').innerHTML='';   /* 맞히면 앞서 뜬 오답 안내를 지운다 */
     if(ord.picked.length===STEPS.length){
       $('expwrap').innerHTML=`<div class="exp"><b>라인 완성!</b> 웨-산-포-식-증-금-이-패. 가운데 포토·식각·증착은 실제로 수십 번 반복됩니다.</div>`;
-      setTimeout(()=>{g.i=1;finish();},700);
+      const round=ord, quiz=g;
+      setTimeout(()=>{if(ord!==round || g!==quiz || $('scQuiz').classList.contains('hidden'))return;
+        g.i=1;finish();},700);
     }
   }else{
     const pos=ord.picked.length+1;
